@@ -108,6 +108,8 @@ interface ChartSpec {
   xFormat?: (v: number) => string;
   yUnit: string;
   columns?: number;
+  /** Ligne de référence horizontale (ex. budget d'une image), avec son libellé. */
+  refY?: { value: number; label: string };
 }
 
 function renderChart(spec: ChartSpec): void {
@@ -202,6 +204,12 @@ function renderChart(spec: ChartSpec): void {
         `transform="rotate(-90 ${ox - 44} ${oy + ph / 2})">${esc(spec.yLabel)}</text>`,
     );
 
+    // Ligne de référence (annotation), sous les séries.
+    if (spec.refY && spec.refY.value >= yMin && spec.refY.value <= yMax) {
+      const y = sy(spec.refY.value);
+      out.push(`<line x1="${ox}" y1="${y}" x2="${ox + pw}" y2="${y}" stroke="${INK_2}" stroke-width="1"/>`);
+      out.push(`<text x="${ox + 4}" y="${y - 4}" font-size="11" fill="${INK_2}">${esc(spec.refY.label)}</text>`);
+    }
     // Séries : lignes 2 px puis marqueurs cerclés de la couleur du fond.
     for (const id of ids) {
       const s = panel.series.find((q) => q.id === id);
@@ -321,6 +329,7 @@ if (bench) {
       ...common, file: 'frame.svg', title: 'Coût d\'une image dynamique : mise à jour + collisions',
       subtitle: 'Médiane par image, en millisecondes ; 16,7 ms = budget d\'une image à 60 i/s',
       yLabel: 'ms / image', yUnit: 'ms', panels: mainPanels((r) => r.frameMs),
+      refY: { value: 1000 / 60, label: 'budget 60 i/s (16,7 ms)' },
     },
     {
       ...common, file: 'memory.svg', title: 'Occupation mémoire par objet (estimation analytique)',
@@ -333,6 +342,7 @@ if (bench) {
 
   // Expérience mobilité : coût de mise à jour selon la part d'objets mobiles.
   const mob = bench.rows.filter((r) => r.experiment === 'mobility');
+  const FRACTIONS = [0, 0.1, 0.5, 1];
   if (mob.length > 0) {
     const mobN = mob[0].n;
     const panels: Panel[] = [SCENARIOS[0], SCENARIOS[3]].map((sc) => ({
@@ -342,14 +352,15 @@ if (bench) {
         points: mob
           .filter((r) => r.distribution === sc.distribution && r.sizes === sc.sizes && r.structure === id)
           .sort((a, b) => a.movingFraction - b.movingFraction)
-          .map((r) => ({ x: r.movingFraction * 100, y: Math.max(r.updateMs, 1e-4) })),
+          // Axe ordinal : les quatre proportions sont équidistantes.
+          .map((r) => ({ x: FRACTIONS.indexOf(r.movingFraction), y: Math.max(r.updateMs, 1e-4) })),
       })),
     }));
     renderChart({
       file: 'mobility.svg', title: `Coût de mise à jour selon la part d'objets mobiles (N = ${mobN})`,
       subtitle: 'Médiane par image, en millisecondes (axe y log) ; 0 % = scène figée',
       xLabel: "Part d'objets mobiles (%)", yLabel: 'ms / image', yUnit: 'ms', xLog: false,
-      xTicks: [0, 10, 50, 100], xFormat: (v) => `${v} %`, panels,
+      xTicks: [0, 1, 2, 3], xFormat: (v) => `${Math.round(FRACTIONS[v] * 100)} %`, panels,
     });
   }
 }

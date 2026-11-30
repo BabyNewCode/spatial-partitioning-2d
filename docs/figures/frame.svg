@@ -1,0 +1,379 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="862" height="704" viewBox="0 0 862 704" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-label="Coût d'une image dynamique : mise à jour + collisions">
+<title>Coût d'une image dynamique : mise à jour + collisions</title>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="10" y="22" font-size="16" font-weight="600" fill="#191919">Coût d'une image dynamique : mise à jour + collisions</text>
+<text x="10" y="41" font-size="12" fill="#666666">Médiane par image, en millisecondes ; 16,7 ms = budget d'une image à 60 i/s</text>
+<line x1="10" y1="60" x2="26" y2="60" stroke="#9c9c9c" stroke-width="2" stroke-linecap="round"/>
+<circle cx="18" cy="60" r="4" fill="#9c9c9c" stroke="#ffffff" stroke-width="2"/>
+<text x="32" y="64" font-size="12" fill="#666666">Force brute</text>
+<line x1="112.6" y1="60" x2="128.6" y2="60" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="120.6" cy="60" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="134.6" y="64" font-size="12" fill="#666666">Grille uniforme</text>
+<line x1="241.6" y1="60" x2="257.6" y2="60" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<circle cx="249.6" cy="60" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="263.6" y="64" font-size="12" fill="#666666">Spatial hash</text>
+<line x1="350.79999999999995" y1="60" x2="366.79999999999995" y2="60" stroke="#00b894" stroke-width="2" stroke-linecap="round"/>
+<circle cx="358.79999999999995" cy="60" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<text x="372.79999999999995" y="64" font-size="12" fill="#666666">Quadtree lâche</text>
+<line x1="473.19999999999993" y1="60" x2="489.19999999999993" y2="60" stroke="#f2a600" stroke-width="2" stroke-linecap="round"/>
+<circle cx="481.19999999999993" cy="60" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<text x="495.19999999999993" y="64" font-size="12" fill="#666666">Kd-tree</text>
+<line x1="549.3999999999999" y1="60" x2="565.3999999999999" y2="60" stroke="#ee7fac" stroke-width="2" stroke-linecap="round"/>
+<circle cx="557.3999999999999" cy="60" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"/>
+<text x="571.3999999999999" y="64" font-size="12" fill="#666666">BVH dynamique</text>
+<line x1="665.1999999999998" y1="60" x2="681.1999999999998" y2="60" stroke="#008a17" stroke-width="2" stroke-linecap="round"/>
+<circle cx="673.1999999999998" cy="60" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"/>
+<text x="687.1999999999998" y="64" font-size="12" fill="#666666">Sweep and Prune</text>
+<text x="68" y="96" font-size="13" font-weight="600" fill="#191919">Uniforme, tailles homogènes</text>
+<line x1="68" y1="336" x2="408" y2="336" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62" y="340" font-size="11" fill="#666666" text-anchor="end">0.1</text>
+<line x1="68" y1="290" x2="408" y2="290" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62" y="294" font-size="11" fill="#666666" text-anchor="end">1</text>
+<line x1="68" y1="244" x2="408" y2="244" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62" y="248" font-size="11" fill="#666666" text-anchor="end">10</text>
+<line x1="68" y1="198" x2="408" y2="198" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62" y="202" font-size="11" fill="#666666" text-anchor="end">100</text>
+<line x1="68" y1="152" x2="408" y2="152" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62" y="156" font-size="11" fill="#666666" text-anchor="end">1K</text>
+<line x1="68" y1="106" x2="408" y2="106" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62" y="110" font-size="11" fill="#666666" text-anchor="end">10K</text>
+<line x1="68" y1="336" x2="68" y2="340" stroke="#c2c2c2" stroke-width="1"/>
+<text x="68" y="353" font-size="11" fill="#666666" text-anchor="middle">500</text>
+<line x1="119.17509926287681" y1="336" x2="119.17509926287681" y2="340" stroke="#c2c2c2" stroke-width="1"/>
+<text x="119.17509926287681" y="353" font-size="11" fill="#666666" text-anchor="middle">1K</text>
+<line x1="170.35019852575363" y1="336" x2="170.35019852575363" y2="340" stroke="#c2c2c2" stroke-width="1"/>
+<text x="170.35019852575363" y="353" font-size="11" fill="#666666" text-anchor="middle">2K</text>
+<line x1="238" y1="336" x2="238" y2="340" stroke="#c2c2c2" stroke-width="1"/>
+<text x="238" y="353" font-size="11" fill="#666666" text-anchor="middle">5K</text>
+<line x1="289.1750992628768" y1="336" x2="289.1750992628768" y2="340" stroke="#c2c2c2" stroke-width="1"/>
+<text x="289.1750992628768" y="353" font-size="11" fill="#666666" text-anchor="middle">10K</text>
+<line x1="340.3501985257536" y1="336" x2="340.3501985257536" y2="340" stroke="#c2c2c2" stroke-width="1"/>
+<text x="340.3501985257536" y="353" font-size="11" fill="#666666" text-anchor="middle">20K</text>
+<line x1="408" y1="336" x2="408" y2="340" stroke="#c2c2c2" stroke-width="1"/>
+<text x="408" y="353" font-size="11" fill="#666666" text-anchor="middle">50K</text>
+<line x1="68" y1="336" x2="408" y2="336" stroke="#c2c2c2" stroke-width="1"/>
+<text x="238" y="370" font-size="11" fill="#666666" text-anchor="middle">Nombre d'objets (échelle log)</text>
+<text x="24" y="221" font-size="11" fill="#666666" text-anchor="middle" transform="rotate(-90 24 221)">ms / image</text>
+<line x1="68" y1="233.79495751764762" x2="408" y2="233.79495751764762" stroke="#666666" stroke-width="1"/>
+<text x="72" y="229.79495751764762" font-size="11" fill="#666666">budget 60 i/s (16,7 ms)</text>
+<path d="M68.0,304.3 L119.2,275.6 L170.4,246.8 L238.0,211.8 L289.2,183.7 L340.4,157.2 L408.0,122.8" fill="none" stroke="#9c9c9c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="68.0" cy="304.3" r="4" fill="#9c9c9c" stroke="#ffffff" stroke-width="2"><title>Force brute : 500 → 0.49 ms</title></circle>
+<circle cx="119.2" cy="275.6" r="4" fill="#9c9c9c" stroke="#ffffff" stroke-width="2"><title>Force brute : 1K → 2.06 ms</title></circle>
+<circle cx="170.4" cy="246.8" r="4" fill="#9c9c9c" stroke="#ffffff" stroke-width="2"><title>Force brute : 2K → 8.71 ms</title></circle>
+<circle cx="238.0" cy="211.8" r="4" fill="#9c9c9c" stroke="#ffffff" stroke-width="2"><title>Force brute : 5K → 50.1 ms</title></circle>
+<circle cx="289.2" cy="183.7" r="4" fill="#9c9c9c" stroke="#ffffff" stroke-width="2"><title>Force brute : 10K → 204 ms</title></circle>
+<circle cx="340.4" cy="157.2" r="4" fill="#9c9c9c" stroke="#ffffff" stroke-width="2"><title>Force brute : 20K → 770 ms</title></circle>
+<circle cx="408.0" cy="122.8" r="4" fill="#9c9c9c" stroke="#ffffff" stroke-width="2"><title>Force brute : 50K → 4316 ms</title></circle>
+<path d="M68.0,326.9 L119.2,303.2 L170.4,305.7 L238.0,306.2 L289.2,289.8 L340.4,277.9 L408.0,259.8" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="68.0" cy="326.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 500 → 0.16 ms</title></circle>
+<circle cx="119.2" cy="303.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 1K → 0.52 ms</title></circle>
+<circle cx="170.4" cy="305.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 2K → 0.45 ms</title></circle>
+<circle cx="238.0" cy="306.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 5K → 0.45 ms</title></circle>
+<circle cx="289.2" cy="289.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 10K → 1.01 ms</title></circle>
+<circle cx="340.4" cy="277.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 20K → 1.84 ms</title></circle>
+<circle cx="408.0" cy="259.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 50K → 4.53 ms</title></circle>
+<path d="M68.0,320.1 L119.2,307.5 L170.4,313.5 L238.0,293.7 L289.2,280.9 L340.4,273.3 L408.0,246.7" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="68.0" cy="320.1" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 500 → 0.22 ms</title></circle>
+<circle cx="119.2" cy="307.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 1K → 0.42 ms</title></circle>
+<circle cx="170.4" cy="313.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 2K → 0.31 ms</title></circle>
+<circle cx="238.0" cy="293.7" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 5K → 0.83 ms</title></circle>
+<circle cx="289.2" cy="280.9" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 10K → 1.58 ms</title></circle>
+<circle cx="340.4" cy="273.3" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 20K → 2.31 ms</title></circle>
+<circle cx="408.0" cy="246.7" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 50K → 8.72 ms</title></circle>
+<path d="M68.0,321.4 L119.2,309.4 L170.4,292.1 L238.0,282.8 L289.2,269.5 L340.4,256.6 L408.0,233.6" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="68.0" cy="321.4" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Quadtree lâche : 500 → 0.21 ms</title></circle>
+<circle cx="119.2" cy="309.4" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Quadtree lâche : 1K → 0.38 ms</title></circle>
+<circle cx="170.4" cy="292.1" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Quadtree lâche : 2K → 0.90 ms</title></circle>
+<circle cx="238.0" cy="282.8" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Quadtree lâche : 5K → 1.44 ms</title></circle>
+<circle cx="289.2" cy="269.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Quadtree lâche : 10K → 2.79 ms</title></circle>
+<circle cx="340.4" cy="256.6" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Quadtree lâche : 20K → 5.33 ms</title></circle>
+<circle cx="408.0" cy="233.6" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Quadtree lâche : 50K → 16.8 ms</title></circle>
+<path d="M68.0,312.5 L119.2,305.3 L170.4,292.2 L238.0,270.0 L289.2,257.3 L340.4,241.6 L408.0,224.3" fill="none" stroke="#f2a600" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="68.0" cy="312.5" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>Kd-tree : 500 → 0.32 ms</title></circle>
+<circle cx="119.2" cy="305.3" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>Kd-tree : 1K → 0.46 ms</title></circle>
+<circle cx="170.4" cy="292.2" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>Kd-tree : 2K → 0.90 ms</title></circle>
+<circle cx="238.0" cy="270.0" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>Kd-tree : 5K → 2.72 ms</title></circle>
+<circle cx="289.2" cy="257.3" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>Kd-tree : 10K → 5.15 ms</title></circle>
+<circle cx="340.4" cy="241.6" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>Kd-tree : 20K → 11.3 ms</title></circle>
+<circle cx="408.0" cy="224.3" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>Kd-tree : 50K → 26.9 ms</title></circle>
+<path d="M68.0,310.7 L119.2,298.0 L170.4,281.9 L238.0,261.7 L289.2,244.2 L340.4,235.6 L408.0,200.7" fill="none" stroke="#ee7fac" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="68.0" cy="310.7" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"><title>BVH dynamique : 500 → 0.36 ms</title></circle>
+<circle cx="119.2" cy="298.0" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"><title>BVH dynamique : 1K → 0.67 ms</title></circle>
+<circle cx="170.4" cy="281.9" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"><title>BVH dynamique : 2K → 1.50 ms</title></circle>
+<circle cx="238.0" cy="261.7" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"><title>BVH dynamique : 5K → 4.11 ms</title></circle>
+<circle cx="289.2" cy="244.2" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"><title>BVH dynamique : 10K → 9.92 ms</title></circle>
+<circle cx="340.4" cy="235.6" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"><title>BVH dynamique : 20K → 15.2 ms</title></circle>
+<circle cx="408.0" cy="200.7" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"><title>BVH dynamique : 50K → 87.5 ms</title></circle>
+<path d="M68.0,331.0 L119.2,315.8 L170.4,299.3 L238.0,267.5 L289.2,249.8 L340.4,237.9 L408.0,213.9" fill="none" stroke="#008a17" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="68.0" cy="331.0" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"><title>Sweep and Prune : 500 → 0.13 ms</title></circle>
+<circle cx="119.2" cy="315.8" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"><title>Sweep and Prune : 1K → 0.27 ms</title></circle>
+<circle cx="170.4" cy="299.3" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"><title>Sweep and Prune : 2K → 0.63 ms</title></circle>
+<circle cx="238.0" cy="267.5" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"><title>Sweep and Prune : 5K → 3.09 ms</title></circle>
+<circle cx="289.2" cy="249.8" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"><title>Sweep and Prune : 10K → 7.49 ms</title></circle>
+<circle cx="340.4" cy="237.9" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"><title>Sweep and Prune : 20K → 13.6 ms</title></circle>
+<circle cx="408.0" cy="213.9" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"><title>Sweep and Prune : 50K → 45.2 ms</title></circle>
+<text x="498" y="96" font-size="13" font-weight="600" fill="#191919">Uniforme, tailles variables</text>
+<line x1="498" y1="336" x2="838" y2="336" stroke="#e7e7e7" stroke-width="1"/>
+<text x="492" y="340" font-size="11" fill="#666666" text-anchor="end">0.1</text>
+<line x1="498" y1="290" x2="838" y2="290" stroke="#e7e7e7" stroke-width="1"/>
+<text x="492" y="294" font-size="11" fill="#666666" text-anchor="end">1</text>
+<line x1="498" y1="244" x2="838" y2="244" stroke="#e7e7e7" stroke-width="1"/>
+<text x="492" y="248" font-size="11" fill="#666666" text-anchor="end">10</text>
+<line x1="498" y1="198" x2="838" y2="198" stroke="#e7e7e7" stroke-width="1"/>
+<text x="492" y="202" font-size="11" fill="#666666" text-anchor="end">100</text>
+<line x1="498" y1="152" x2="838" y2="152" stroke="#e7e7e7" stroke-width="1"/>
+<text x="492" y="156" font-size="11" fill="#666666" text-anchor="end">1K</text>
+<line x1="498" y1="106" x2="838" y2="106" stroke="#e7e7e7" stroke-width="1"/>
+<text x="492" y="110" font-size="11" fill="#666666" text-anchor="end">10K</text>
+<line x1="498" y1="336" x2="498" y2="340" stroke="#c2c2c2" stroke-width="1"/>
+<text x="498" y="353" font-size="11" fill="#666666" text-anchor="middle">500</text>
+<line x1="549.1750992628768" y1="336" x2="549.1750992628768" y2="340" stroke="#c2c2c2" stroke-width="1"/>
+<text x="549.1750992628768" y="353" font-size="11" fill="#666666" text-anchor="middle">1K</text>
+<line x1="600.3501985257536" y1="336" x2="600.3501985257536" y2="340" stroke="#c2c2c2" stroke-width="1"/>
+<text x="600.3501985257536" y="353" font-size="11" fill="#666666" text-anchor="middle">2K</text>
+<line x1="668" y1="336" x2="668" y2="340" stroke="#c2c2c2" stroke-width="1"/>
+<text x="668" y="353" font-size="11" fill="#666666" text-anchor="middle">5K</text>
+<line x1="719.1750992628768" y1="336" x2="719.1750992628768" y2="340" stroke="#c2c2c2" stroke-width="1"/>
+<text x="719.1750992628768" y="353" font-size="11" fill="#666666" text-anchor="middle">10K</text>
+<line x1="770.3501985257536" y1="336" x2="770.3501985257536" y2="340" stroke="#c2c2c2" stroke-width="1"/>
+<text x="770.3501985257536" y="353" font-size="11" fill="#666666" text-anchor="middle">20K</text>
+<line x1="838" y1="336" x2="838" y2="340" stroke="#c2c2c2" stroke-width="1"/>
+<text x="838" y="353" font-size="11" fill="#666666" text-anchor="middle">50K</text>
+<line x1="498" y1="336" x2="838" y2="336" stroke="#c2c2c2" stroke-width="1"/>
+<text x="668" y="370" font-size="11" fill="#666666" text-anchor="middle">Nombre d'objets (échelle log)</text>
+<text x="454" y="221" font-size="11" fill="#666666" text-anchor="middle" transform="rotate(-90 454 221)">ms / image</text>
+<line x1="498" y1="233.79495751764762" x2="838" y2="233.79495751764762" stroke="#666666" stroke-width="1"/>
+<text x="502" y="229.79495751764762" font-size="11" fill="#666666">budget 60 i/s (16,7 ms)</text>
+<path d="M498.0,306.4 L549.2,278.9 L600.4,251.1 L668.0,214.9 L719.2,187.5 L770.4,160.0 L838.0,123.5" fill="none" stroke="#9c9c9c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="498.0" cy="306.4" r="4" fill="#9c9c9c" stroke="#ffffff" stroke-width="2"><title>Force brute : 500 → 0.44 ms</title></circle>
+<circle cx="549.2" cy="278.9" r="4" fill="#9c9c9c" stroke="#ffffff" stroke-width="2"><title>Force brute : 1K → 1.74 ms</title></circle>
+<circle cx="600.4" cy="251.1" r="4" fill="#9c9c9c" stroke="#ffffff" stroke-width="2"><title>Force brute : 2K → 7.03 ms</title></circle>
+<circle cx="668.0" cy="214.9" r="4" fill="#9c9c9c" stroke="#ffffff" stroke-width="2"><title>Force brute : 5K → 42.9 ms</title></circle>
+<circle cx="719.2" cy="187.5" r="4" fill="#9c9c9c" stroke="#ffffff" stroke-width="2"><title>Force brute : 10K → 169 ms</title></circle>
+<circle cx="770.4" cy="160.0" r="4" fill="#9c9c9c" stroke="#ffffff" stroke-width="2"><title>Force brute : 20K → 671 ms</title></circle>
+<circle cx="838.0" cy="123.5" r="4" fill="#9c9c9c" stroke="#ffffff" stroke-width="2"><title>Force brute : 50K → 4172 ms</title></circle>
+<path d="M498.0,324.6 L549.2,312.6 L600.4,314.3 L668.0,297.8 L719.2,281.0 L770.4,267.1 L838.0,246.2" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="498.0" cy="324.6" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 500 → 0.18 ms</title></circle>
+<circle cx="549.2" cy="312.6" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 1K → 0.32 ms</title></circle>
+<circle cx="600.4" cy="314.3" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 2K → 0.30 ms</title></circle>
+<circle cx="668.0" cy="297.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 5K → 0.68 ms</title></circle>
+<circle cx="719.2" cy="281.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 10K → 1.57 ms</title></circle>
+<circle cx="770.4" cy="267.1" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 20K → 3.14 ms</title></circle>
+<circle cx="838.0" cy="246.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 50K → 8.94 ms</title></circle>
+<path d="M498.0,320.4 L549.2,306.8 L600.4,311.2 L668.0,294.6 L719.2,277.1 L770.4,261.1 L838.0,240.6" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="498.0" cy="320.4" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 500 → 0.22 ms</title></circle>
+<circle cx="549.2" cy="306.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 1K → 0.43 ms</title></circle>
+<circle cx="600.4" cy="311.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 2K → 0.35 ms</title></circle>
+<circle cx="668.0" cy="294.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 5K → 0.79 ms</title></circle>
+<circle cx="719.2" cy="277.1" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 10K → 1.91 ms</title></circle>
+<circle cx="770.4" cy="261.1" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 20K → 4.26 ms</title></circle>
+<circle cx="838.0" cy="240.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 50K → 11.9 ms</title></circle>
+<path d="M498.0,318.2 L549.2,307.2 L600.4,288.9 L668.0,277.4 L719.2,259.8 L770.4,247.5 L838.0,223.9" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="498.0" cy="318.2" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Quadtree lâche : 500 → 0.24 ms</title></circle>
+<circle cx="549.2" cy="307.2" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Quadtree lâche : 1K → 0.42 ms</title></circle>
+<circle cx="600.4" cy="288.9" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Quadtree lâche : 2K → 1.06 ms</title></circle>
+<circle cx="668.0" cy="277.4" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Quadtree lâche : 5K → 1.88 ms</title></circle>
+<circle cx="719.2" cy="259.8" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Quadtree lâche : 10K → 4.54 ms</title></circle>
+<circle cx="770.4" cy="247.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Quadtree lâche : 20K → 8.41 ms</title></circle>
+<circle cx="838.0" cy="223.9" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Quadtree lâche : 50K → 27.3 ms</title></circle>
+<path d="M498.0,322.6 L549.2,304.8 L600.4,290.0 L668.0,268.3 L719.2,255.6 L770.4,241.5 L838.0,221.3" fill="none" stroke="#f2a600" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="498.0" cy="322.6" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>Kd-tree : 500 → 0.20 ms</title></circle>
+<circle cx="549.2" cy="304.8" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>Kd-tree : 1K → 0.48 ms</title></circle>
+<circle cx="600.4" cy="290.0" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>Kd-tree : 2K → 1.0 ms</title></circle>
+<circle cx="668.0" cy="268.3" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>Kd-tree : 5K → 2.96 ms</title></circle>
+<circle cx="719.2" cy="255.6" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>Kd-tree : 10K → 5.61 ms</title></circle>
+<circle cx="770.4" cy="241.5" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>Kd-tree : 20K → 11.3 ms</title></circle>
+<circle cx="838.0" cy="221.3" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>Kd-tree : 50K → 31.2 ms</title></circle>
+<path d="M498.0,304.9 L549.2,293.0 L600.4,276.9 L668.0,255.3 L719.2,242.2 L770.4,222.9 L838.0,203.5" fill="none" stroke="#ee7fac" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="498.0" cy="304.9" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"><title>BVH dynamique : 500 → 0.47 ms</title></circle>
+<circle cx="549.2" cy="293.0" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"><title>BVH dynamique : 1K → 0.86 ms</title></circle>
+<circle cx="600.4" cy="276.9" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"><title>BVH dynamique : 2K → 1.92 ms</title></circle>
+<circle cx="668.0" cy="255.3" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"><title>BVH dynamique : 5K → 5.69 ms</title></circle>
+<circle cx="719.2" cy="242.2" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"><title>BVH dynamique : 10K → 10.9 ms</title></circle>
+<circle cx="770.4" cy="222.9" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"><title>BVH dynamique : 20K → 28.8 ms</title></circle>
+<circle cx="838.0" cy="203.5" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"><title>BVH dynamique : 50K → 76.1 ms</title></circle>
+<path d="M498.0,327.5 L549.2,320.4 L600.4,299.2 L668.0,274.8 L719.2,253.9 L770.4,232.2 L838.0,206.8" fill="none" stroke="#008a17" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="498.0" cy="327.5" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"><title>Sweep and Prune : 500 → 0.15 ms</title></circle>
+<circle cx="549.2" cy="320.4" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"><title>Sweep and Prune : 1K → 0.22 ms</title></circle>
+<circle cx="600.4" cy="299.2" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"><title>Sweep and Prune : 2K → 0.63 ms</title></circle>
+<circle cx="668.0" cy="274.8" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"><title>Sweep and Prune : 5K → 2.14 ms</title></circle>
+<circle cx="719.2" cy="253.9" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"><title>Sweep and Prune : 10K → 6.10 ms</title></circle>
+<circle cx="770.4" cy="232.2" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"><title>Sweep and Prune : 20K → 18.0 ms</title></circle>
+<circle cx="838.0" cy="206.8" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"><title>Sweep and Prune : 50K → 64.4 ms</title></circle>
+<text x="68" y="412" font-size="13" font-weight="600" fill="#191919">Amas, tailles homogènes</text>
+<line x1="68" y1="652" x2="408" y2="652" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62" y="656" font-size="11" fill="#666666" text-anchor="end">0.1</text>
+<line x1="68" y1="606" x2="408" y2="606" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62" y="610" font-size="11" fill="#666666" text-anchor="end">1</text>
+<line x1="68" y1="560" x2="408" y2="560" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62" y="564" font-size="11" fill="#666666" text-anchor="end">10</text>
+<line x1="68" y1="514" x2="408" y2="514" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62" y="518" font-size="11" fill="#666666" text-anchor="end">100</text>
+<line x1="68" y1="468" x2="408" y2="468" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62" y="472" font-size="11" fill="#666666" text-anchor="end">1K</text>
+<line x1="68" y1="422" x2="408" y2="422" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62" y="426" font-size="11" fill="#666666" text-anchor="end">10K</text>
+<line x1="68" y1="652" x2="68" y2="656" stroke="#c2c2c2" stroke-width="1"/>
+<text x="68" y="669" font-size="11" fill="#666666" text-anchor="middle">500</text>
+<line x1="119.17509926287681" y1="652" x2="119.17509926287681" y2="656" stroke="#c2c2c2" stroke-width="1"/>
+<text x="119.17509926287681" y="669" font-size="11" fill="#666666" text-anchor="middle">1K</text>
+<line x1="170.35019852575363" y1="652" x2="170.35019852575363" y2="656" stroke="#c2c2c2" stroke-width="1"/>
+<text x="170.35019852575363" y="669" font-size="11" fill="#666666" text-anchor="middle">2K</text>
+<line x1="238" y1="652" x2="238" y2="656" stroke="#c2c2c2" stroke-width="1"/>
+<text x="238" y="669" font-size="11" fill="#666666" text-anchor="middle">5K</text>
+<line x1="289.1750992628768" y1="652" x2="289.1750992628768" y2="656" stroke="#c2c2c2" stroke-width="1"/>
+<text x="289.1750992628768" y="669" font-size="11" fill="#666666" text-anchor="middle">10K</text>
+<line x1="340.3501985257536" y1="652" x2="340.3501985257536" y2="656" stroke="#c2c2c2" stroke-width="1"/>
+<text x="340.3501985257536" y="669" font-size="11" fill="#666666" text-anchor="middle">20K</text>
+<line x1="408" y1="652" x2="408" y2="656" stroke="#c2c2c2" stroke-width="1"/>
+<text x="408" y="669" font-size="11" fill="#666666" text-anchor="middle">50K</text>
+<line x1="68" y1="652" x2="408" y2="652" stroke="#c2c2c2" stroke-width="1"/>
+<text x="238" y="686" font-size="11" fill="#666666" text-anchor="middle">Nombre d'objets (échelle log)</text>
+<text x="24" y="537" font-size="11" fill="#666666" text-anchor="middle" transform="rotate(-90 24 537)">ms / image</text>
+<line x1="68" y1="549.7949575176476" x2="408" y2="549.7949575176476" stroke="#666666" stroke-width="1"/>
+<text x="72" y="545.7949575176476" font-size="11" fill="#666666">budget 60 i/s (16,7 ms)</text>
+<path d="M68.0,624.4 L119.2,595.8 L170.4,566.9 L238.0,530.5 L289.2,503.3 L340.4,475.8 L408.0,439.1" fill="none" stroke="#9c9c9c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="68.0" cy="624.4" r="4" fill="#9c9c9c" stroke="#ffffff" stroke-width="2"><title>Force brute : 500 → 0.40 ms</title></circle>
+<circle cx="119.2" cy="595.8" r="4" fill="#9c9c9c" stroke="#ffffff" stroke-width="2"><title>Force brute : 1K → 1.67 ms</title></circle>
+<circle cx="170.4" cy="566.9" r="4" fill="#9c9c9c" stroke="#ffffff" stroke-width="2"><title>Force brute : 2K → 7.07 ms</title></circle>
+<circle cx="238.0" cy="530.5" r="4" fill="#9c9c9c" stroke="#ffffff" stroke-width="2"><title>Force brute : 5K → 43.7 ms</title></circle>
+<circle cx="289.2" cy="503.3" r="4" fill="#9c9c9c" stroke="#ffffff" stroke-width="2"><title>Force brute : 10K → 171 ms</title></circle>
+<circle cx="340.4" cy="475.8" r="4" fill="#9c9c9c" stroke="#ffffff" stroke-width="2"><title>Force brute : 20K → 677 ms</title></circle>
+<circle cx="408.0" cy="439.1" r="4" fill="#9c9c9c" stroke="#ffffff" stroke-width="2"><title>Force brute : 50K → 4244 ms</title></circle>
+<path d="M68.0,636.1 L119.2,625.2 L170.4,619.5 L238.0,604.9 L289.2,589.0 L340.4,573.7 L408.0,555.8" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="68.0" cy="636.1" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 500 → 0.22 ms</title></circle>
+<circle cx="119.2" cy="625.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 1K → 0.38 ms</title></circle>
+<circle cx="170.4" cy="619.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 2K → 0.51 ms</title></circle>
+<circle cx="238.0" cy="604.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 5K → 1.05 ms</title></circle>
+<circle cx="289.2" cy="589.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 10K → 2.34 ms</title></circle>
+<circle cx="340.4" cy="573.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 20K → 5.04 ms</title></circle>
+<circle cx="408.0" cy="555.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 50K → 12.4 ms</title></circle>
+<path d="M68.0,630.9 L119.2,626.9 L170.4,621.8 L238.0,599.3 L289.2,586.8 L340.4,571.9 L408.0,552.2" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="68.0" cy="630.9" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 500 → 0.29 ms</title></circle>
+<circle cx="119.2" cy="626.9" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 1K → 0.35 ms</title></circle>
+<circle cx="170.4" cy="621.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 2K → 0.45 ms</title></circle>
+<circle cx="238.0" cy="599.3" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 5K → 1.40 ms</title></circle>
+<circle cx="289.2" cy="586.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 10K → 2.61 ms</title></circle>
+<circle cx="340.4" cy="571.9" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 20K → 5.52 ms</title></circle>
+<circle cx="408.0" cy="552.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 50K → 14.8 ms</title></circle>
+<path d="M68.0,632.4 L119.2,618.5 L170.4,606.1 L238.0,590.5 L289.2,575.0 L340.4,559.5 L408.0,535.0" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="68.0" cy="632.4" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Quadtree lâche : 500 → 0.27 ms</title></circle>
+<circle cx="119.2" cy="618.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Quadtree lâche : 1K → 0.54 ms</title></circle>
+<circle cx="170.4" cy="606.1" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Quadtree lâche : 2K → 1.0 ms</title></circle>
+<circle cx="238.0" cy="590.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Quadtree lâche : 5K → 2.17 ms</title></circle>
+<circle cx="289.2" cy="575.0" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Quadtree lâche : 10K → 4.72 ms</title></circle>
+<circle cx="340.4" cy="559.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Quadtree lâche : 20K → 10.3 ms</title></circle>
+<circle cx="408.0" cy="535.0" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Quadtree lâche : 50K → 34.9 ms</title></circle>
+<path d="M68.0,636.8 L119.2,623.3 L170.4,609.3 L238.0,586.3 L289.2,571.4 L340.4,556.4 L408.0,536.3" fill="none" stroke="#f2a600" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="68.0" cy="636.8" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>Kd-tree : 500 → 0.21 ms</title></circle>
+<circle cx="119.2" cy="623.3" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>Kd-tree : 1K → 0.42 ms</title></circle>
+<circle cx="170.4" cy="609.3" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>Kd-tree : 2K → 0.85 ms</title></circle>
+<circle cx="238.0" cy="586.3" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>Kd-tree : 5K → 2.67 ms</title></circle>
+<circle cx="289.2" cy="571.4" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>Kd-tree : 10K → 5.65 ms</title></circle>
+<circle cx="340.4" cy="556.4" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>Kd-tree : 20K → 12.0 ms</title></circle>
+<circle cx="408.0" cy="536.3" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>Kd-tree : 50K → 32.8 ms</title></circle>
+<path d="M68.0,614.2 L119.2,608.7 L170.4,592.5 L238.0,573.1 L289.2,557.9 L340.4,541.9 L408.0,521.4" fill="none" stroke="#ee7fac" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="68.0" cy="614.2" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"><title>BVH dynamique : 500 → 0.66 ms</title></circle>
+<circle cx="119.2" cy="608.7" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"><title>BVH dynamique : 1K → 0.87 ms</title></circle>
+<circle cx="170.4" cy="592.5" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"><title>BVH dynamique : 2K → 1.97 ms</title></circle>
+<circle cx="238.0" cy="573.1" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"><title>BVH dynamique : 5K → 5.19 ms</title></circle>
+<circle cx="289.2" cy="557.9" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"><title>BVH dynamique : 10K → 11.1 ms</title></circle>
+<circle cx="340.4" cy="541.9" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"><title>BVH dynamique : 20K → 24.8 ms</title></circle>
+<circle cx="408.0" cy="521.4" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"><title>BVH dynamique : 50K → 69.2 ms</title></circle>
+<path d="M68.0,642.8 L119.2,627.5 L170.4,610.8 L238.0,589.5 L289.2,572.4 L340.4,552.1 L408.0,526.7" fill="none" stroke="#008a17" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="68.0" cy="642.8" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"><title>Sweep and Prune : 500 → 0.16 ms</title></circle>
+<circle cx="119.2" cy="627.5" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"><title>Sweep and Prune : 1K → 0.34 ms</title></circle>
+<circle cx="170.4" cy="610.8" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"><title>Sweep and Prune : 2K → 0.79 ms</title></circle>
+<circle cx="238.0" cy="589.5" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"><title>Sweep and Prune : 5K → 2.28 ms</title></circle>
+<circle cx="289.2" cy="572.4" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"><title>Sweep and Prune : 10K → 5.39 ms</title></circle>
+<circle cx="340.4" cy="552.1" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"><title>Sweep and Prune : 20K → 14.9 ms</title></circle>
+<circle cx="408.0" cy="526.7" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"><title>Sweep and Prune : 50K → 53.0 ms</title></circle>
+<text x="498" y="412" font-size="13" font-weight="600" fill="#191919">Amas, tailles variables</text>
+<line x1="498" y1="652" x2="838" y2="652" stroke="#e7e7e7" stroke-width="1"/>
+<text x="492" y="656" font-size="11" fill="#666666" text-anchor="end">0.1</text>
+<line x1="498" y1="606" x2="838" y2="606" stroke="#e7e7e7" stroke-width="1"/>
+<text x="492" y="610" font-size="11" fill="#666666" text-anchor="end">1</text>
+<line x1="498" y1="560" x2="838" y2="560" stroke="#e7e7e7" stroke-width="1"/>
+<text x="492" y="564" font-size="11" fill="#666666" text-anchor="end">10</text>
+<line x1="498" y1="514" x2="838" y2="514" stroke="#e7e7e7" stroke-width="1"/>
+<text x="492" y="518" font-size="11" fill="#666666" text-anchor="end">100</text>
+<line x1="498" y1="468" x2="838" y2="468" stroke="#e7e7e7" stroke-width="1"/>
+<text x="492" y="472" font-size="11" fill="#666666" text-anchor="end">1K</text>
+<line x1="498" y1="422" x2="838" y2="422" stroke="#e7e7e7" stroke-width="1"/>
+<text x="492" y="426" font-size="11" fill="#666666" text-anchor="end">10K</text>
+<line x1="498" y1="652" x2="498" y2="656" stroke="#c2c2c2" stroke-width="1"/>
+<text x="498" y="669" font-size="11" fill="#666666" text-anchor="middle">500</text>
+<line x1="549.1750992628768" y1="652" x2="549.1750992628768" y2="656" stroke="#c2c2c2" stroke-width="1"/>
+<text x="549.1750992628768" y="669" font-size="11" fill="#666666" text-anchor="middle">1K</text>
+<line x1="600.3501985257536" y1="652" x2="600.3501985257536" y2="656" stroke="#c2c2c2" stroke-width="1"/>
+<text x="600.3501985257536" y="669" font-size="11" fill="#666666" text-anchor="middle">2K</text>
+<line x1="668" y1="652" x2="668" y2="656" stroke="#c2c2c2" stroke-width="1"/>
+<text x="668" y="669" font-size="11" fill="#666666" text-anchor="middle">5K</text>
+<line x1="719.1750992628768" y1="652" x2="719.1750992628768" y2="656" stroke="#c2c2c2" stroke-width="1"/>
+<text x="719.1750992628768" y="669" font-size="11" fill="#666666" text-anchor="middle">10K</text>
+<line x1="770.3501985257536" y1="652" x2="770.3501985257536" y2="656" stroke="#c2c2c2" stroke-width="1"/>
+<text x="770.3501985257536" y="669" font-size="11" fill="#666666" text-anchor="middle">20K</text>
+<line x1="838" y1="652" x2="838" y2="656" stroke="#c2c2c2" stroke-width="1"/>
+<text x="838" y="669" font-size="11" fill="#666666" text-anchor="middle">50K</text>
+<line x1="498" y1="652" x2="838" y2="652" stroke="#c2c2c2" stroke-width="1"/>
+<text x="668" y="686" font-size="11" fill="#666666" text-anchor="middle">Nombre d'objets (échelle log)</text>
+<text x="454" y="537" font-size="11" fill="#666666" text-anchor="middle" transform="rotate(-90 454 537)">ms / image</text>
+<line x1="498" y1="549.7949575176476" x2="838" y2="549.7949575176476" stroke="#666666" stroke-width="1"/>
+<text x="502" y="545.7949575176476" font-size="11" fill="#666666">budget 60 i/s (16,7 ms)</text>
+<path d="M498.0,619.3 L549.2,594.9 L600.4,567.5 L668.0,530.7 L719.2,503.2 L770.4,475.5 L838.0,438.9" fill="none" stroke="#9c9c9c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="498.0" cy="619.3" r="4" fill="#9c9c9c" stroke="#ffffff" stroke-width="2"><title>Force brute : 500 → 0.51 ms</title></circle>
+<circle cx="549.2" cy="594.9" r="4" fill="#9c9c9c" stroke="#ffffff" stroke-width="2"><title>Force brute : 1K → 1.74 ms</title></circle>
+<circle cx="600.4" cy="567.5" r="4" fill="#9c9c9c" stroke="#ffffff" stroke-width="2"><title>Force brute : 2K → 6.88 ms</title></circle>
+<circle cx="668.0" cy="530.7" r="4" fill="#9c9c9c" stroke="#ffffff" stroke-width="2"><title>Force brute : 5K → 43.3 ms</title></circle>
+<circle cx="719.2" cy="503.2" r="4" fill="#9c9c9c" stroke="#ffffff" stroke-width="2"><title>Force brute : 10K → 172 ms</title></circle>
+<circle cx="770.4" cy="475.5" r="4" fill="#9c9c9c" stroke="#ffffff" stroke-width="2"><title>Force brute : 20K → 688 ms</title></circle>
+<circle cx="838.0" cy="438.9" r="4" fill="#9c9c9c" stroke="#ffffff" stroke-width="2"><title>Force brute : 50K → 4292 ms</title></circle>
+<path d="M498.0,628.8 L549.2,617.2 L600.4,606.9 L668.0,588.9 L719.2,574.2 L770.4,554.7 L838.0,537.4" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="498.0" cy="628.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 500 → 0.32 ms</title></circle>
+<circle cx="549.2" cy="617.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 1K → 0.57 ms</title></circle>
+<circle cx="600.4" cy="606.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 2K → 0.95 ms</title></circle>
+<circle cx="668.0" cy="588.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 5K → 2.36 ms</title></circle>
+<circle cx="719.2" cy="574.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 10K → 4.91 ms</title></circle>
+<circle cx="770.4" cy="554.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 20K → 13.0 ms</title></circle>
+<circle cx="838.0" cy="537.4" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 50K → 30.9 ms</title></circle>
+<path d="M498.0,626.9 L549.2,618.2 L600.4,604.7 L668.0,586.1 L719.2,571.2 L770.4,552.7 L838.0,537.4" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="498.0" cy="626.9" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 500 → 0.35 ms</title></circle>
+<circle cx="549.2" cy="618.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 1K → 0.54 ms</title></circle>
+<circle cx="600.4" cy="604.7" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 2K → 1.07 ms</title></circle>
+<circle cx="668.0" cy="586.1" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 5K → 2.71 ms</title></circle>
+<circle cx="719.2" cy="571.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 10K → 5.71 ms</title></circle>
+<circle cx="770.4" cy="552.7" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 20K → 14.4 ms</title></circle>
+<circle cx="838.0" cy="537.4" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 50K → 31.0 ms</title></circle>
+<path d="M498.0,625.3 L549.2,611.7 L600.4,595.3 L668.0,577.0 L719.2,565.3 L770.4,545.0 L838.0,526.9" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="498.0" cy="625.3" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Quadtree lâche : 500 → 0.38 ms</title></circle>
+<circle cx="549.2" cy="611.7" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Quadtree lâche : 1K → 0.75 ms</title></circle>
+<circle cx="600.4" cy="595.3" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Quadtree lâche : 2K → 1.71 ms</title></circle>
+<circle cx="668.0" cy="577.0" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Quadtree lâche : 5K → 4.26 ms</title></circle>
+<circle cx="719.2" cy="565.3" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Quadtree lâche : 10K → 7.67 ms</title></circle>
+<circle cx="770.4" cy="545.0" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Quadtree lâche : 20K → 21.2 ms</title></circle>
+<circle cx="838.0" cy="526.9" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Quadtree lâche : 50K → 52.4 ms</title></circle>
+<path d="M498.0,627.5 L549.2,613.5 L600.4,597.5 L668.0,578.9 L719.2,561.4 L770.4,546.6 L838.0,526.8" fill="none" stroke="#f2a600" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="498.0" cy="627.5" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>Kd-tree : 500 → 0.34 ms</title></circle>
+<circle cx="549.2" cy="613.5" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>Kd-tree : 1K → 0.69 ms</title></circle>
+<circle cx="600.4" cy="597.5" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>Kd-tree : 2K → 1.53 ms</title></circle>
+<circle cx="668.0" cy="578.9" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>Kd-tree : 5K → 3.88 ms</title></circle>
+<circle cx="719.2" cy="561.4" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>Kd-tree : 10K → 9.34 ms</title></circle>
+<circle cx="770.4" cy="546.6" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>Kd-tree : 20K → 19.6 ms</title></circle>
+<circle cx="838.0" cy="526.8" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>Kd-tree : 50K → 52.7 ms</title></circle>
+<path d="M498.0,606.4 L549.2,597.1 L600.4,580.0 L668.0,561.0 L719.2,546.8 L770.4,528.1 L838.0,507.0" fill="none" stroke="#ee7fac" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="498.0" cy="606.4" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"><title>BVH dynamique : 500 → 0.98 ms</title></circle>
+<circle cx="549.2" cy="597.1" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"><title>BVH dynamique : 1K → 1.56 ms</title></circle>
+<circle cx="600.4" cy="580.0" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"><title>BVH dynamique : 2K → 3.67 ms</title></circle>
+<circle cx="668.0" cy="561.0" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"><title>BVH dynamique : 5K → 9.53 ms</title></circle>
+<circle cx="719.2" cy="546.8" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"><title>BVH dynamique : 10K → 19.3 ms</title></circle>
+<circle cx="770.4" cy="528.1" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"><title>BVH dynamique : 20K → 49.4 ms</title></circle>
+<circle cx="838.0" cy="507.0" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"><title>BVH dynamique : 50K → 142 ms</title></circle>
+<path d="M498.0,638.2 L549.2,621.6 L600.4,603.4 L668.0,583.1 L719.2,563.7 L770.4,541.5 L838.0,518.0" fill="none" stroke="#008a17" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="498.0" cy="638.2" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"><title>Sweep and Prune : 500 → 0.20 ms</title></circle>
+<circle cx="549.2" cy="621.6" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"><title>Sweep and Prune : 1K → 0.46 ms</title></circle>
+<circle cx="600.4" cy="603.4" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"><title>Sweep and Prune : 2K → 1.14 ms</title></circle>
+<circle cx="668.0" cy="583.1" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"><title>Sweep and Prune : 5K → 3.15 ms</title></circle>
+<circle cx="719.2" cy="563.7" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"><title>Sweep and Prune : 10K → 8.32 ms</title></circle>
+<circle cx="770.4" cy="541.5" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"><title>Sweep and Prune : 20K → 25.2 ms</title></circle>
+<circle cx="838.0" cy="518.0" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"><title>Sweep and Prune : 50K → 81.8 ms</title></circle>
+</svg>

@@ -1,0 +1,204 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="862" height="704" viewBox="0 0 862 704" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-label="Taille de cellule et requête rectangle (N = 20000)">
+<title>Taille de cellule et requête rectangle (N = 20000)</title>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="10" y="22" font-size="16" font-weight="600" fill="#191919">Taille de cellule et requête rectangle (N = 20000)</text>
+<text x="10" y="41" font-size="12" fill="#666666">Temps moyen par requête 20 x 20, en microsecondes (log-log)</text>
+<line x1="10" y1="60" x2="26" y2="60" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="18" cy="60" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="32" y="64" font-size="12" fill="#666666">Grille uniforme</text>
+<line x1="139" y1="60" x2="155" y2="60" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<circle cx="147" cy="60" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="161" y="64" font-size="12" fill="#666666">Spatial hash</text>
+<text x="68" y="96" font-size="13" font-weight="600" fill="#191919">Uniforme, tailles homogènes</text>
+<line x1="68" y1="336" x2="408" y2="336" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62" y="340" font-size="11" fill="#666666" text-anchor="end">1</text>
+<line x1="68" y1="299.42070380482585" x2="408" y2="299.42070380482585" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62" y="303.42070380482585" font-size="11" fill="#666666" text-anchor="end">3</text>
+<line x1="68" y1="259.33333333333337" x2="408" y2="259.33333333333337" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62" y="263.33333333333337" font-size="11" fill="#666666" text-anchor="end">10</text>
+<line x1="68" y1="222.75403713815922" x2="408" y2="222.75403713815922" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62" y="226.75403713815922" font-size="11" fill="#666666" text-anchor="end">30</text>
+<line x1="68" y1="182.66666666666669" x2="408" y2="182.66666666666669" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62" y="186.66666666666669" font-size="11" fill="#666666" text-anchor="end">100</text>
+<line x1="68" y1="146.08737047149253" x2="408" y2="146.08737047149253" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62" y="150.08737047149253" font-size="11" fill="#666666" text-anchor="end">300</text>
+<line x1="68" y1="106" x2="408" y2="106" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62" y="110" font-size="11" fill="#666666" text-anchor="end">1K</text>
+<line x1="68" y1="336" x2="68" y2="340" stroke="#c2c2c2" stroke-width="1"/>
+<text x="68" y="353" font-size="11" fill="#666666" text-anchor="middle">0.5</text>
+<line x1="136" y1="336" x2="136" y2="340" stroke="#c2c2c2" stroke-width="1"/>
+<text x="136" y="353" font-size="11" fill="#666666" text-anchor="middle">1</text>
+<line x1="204" y1="336" x2="204" y2="340" stroke="#c2c2c2" stroke-width="1"/>
+<text x="204" y="353" font-size="11" fill="#666666" text-anchor="middle">2</text>
+<line x1="272" y1="336" x2="272" y2="340" stroke="#c2c2c2" stroke-width="1"/>
+<text x="272" y="353" font-size="11" fill="#666666" text-anchor="middle">4</text>
+<line x1="340" y1="336" x2="340" y2="340" stroke="#c2c2c2" stroke-width="1"/>
+<text x="340" y="353" font-size="11" fill="#666666" text-anchor="middle">8</text>
+<line x1="408" y1="336" x2="408" y2="340" stroke="#c2c2c2" stroke-width="1"/>
+<text x="408" y="353" font-size="11" fill="#666666" text-anchor="middle">16</text>
+<line x1="68" y1="336" x2="408" y2="336" stroke="#c2c2c2" stroke-width="1"/>
+<text x="238" y="370" font-size="11" fill="#666666" text-anchor="middle">Taille de cellule, en diamètres moyens (log)</text>
+<text x="24" y="221" font-size="11" fill="#666666" text-anchor="middle" transform="rotate(-90 24 221)">µs / requête</text>
+<path d="M68.0,257.8 L136.0,295.9 L175.8,304.4 L204.0,313.2 L243.8,309.6 L272.0,322.7 L340.0,313.9 L408.0,295.9" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="68.0" cy="257.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 0.5 → 10.5 µs</title></circle>
+<circle cx="136.0" cy="295.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 1 → 3.34 µs</title></circle>
+<circle cx="175.8" cy="304.4" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 1.5 → 2.59 µs</title></circle>
+<circle cx="204.0" cy="313.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 2 → 1.98 µs</title></circle>
+<circle cx="243.8" cy="309.6" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 3 → 2.21 µs</title></circle>
+<circle cx="272.0" cy="322.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 4 → 1.49 µs</title></circle>
+<circle cx="340.0" cy="313.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 8 → 1.94 µs</title></circle>
+<circle cx="408.0" cy="295.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 16 → 3.34 µs</title></circle>
+<path d="M68.0,171.7 L136.0,223.3 L175.8,254.5 L204.0,270.8 L243.8,285.7 L272.0,292.6 L340.0,301.1 L408.0,284.4" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="68.0" cy="171.7" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 0.5 → 139 µs</title></circle>
+<circle cx="136.0" cy="223.3" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 1 → 29.5 µs</title></circle>
+<circle cx="175.8" cy="254.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 1.5 → 11.6 µs</title></circle>
+<circle cx="204.0" cy="270.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 2 → 7.09 µs</title></circle>
+<circle cx="243.8" cy="285.7" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 3 → 4.53 µs</title></circle>
+<circle cx="272.0" cy="292.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 4 → 3.68 µs</title></circle>
+<circle cx="340.0" cy="301.1" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 8 → 2.85 µs</title></circle>
+<circle cx="408.0" cy="284.4" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 16 → 4.71 µs</title></circle>
+<text x="498" y="96" font-size="13" font-weight="600" fill="#191919">Uniforme, tailles variables</text>
+<line x1="498" y1="336" x2="838" y2="336" stroke="#e7e7e7" stroke-width="1"/>
+<text x="492" y="340" font-size="11" fill="#666666" text-anchor="end">1</text>
+<line x1="498" y1="301.3815504986422" x2="838" y2="301.3815504986422" stroke="#e7e7e7" stroke-width="1"/>
+<text x="492" y="305.3815504986422" font-size="11" fill="#666666" text-anchor="end">2</text>
+<line x1="498" y1="255.61844950135782" x2="838" y2="255.61844950135782" stroke="#e7e7e7" stroke-width="1"/>
+<text x="492" y="259.6184495013578" font-size="11" fill="#666666" text-anchor="end">5</text>
+<line x1="498" y1="221" x2="838" y2="221" stroke="#e7e7e7" stroke-width="1"/>
+<text x="492" y="225" font-size="11" fill="#666666" text-anchor="end">10</text>
+<line x1="498" y1="186.38155049864216" x2="838" y2="186.38155049864216" stroke="#e7e7e7" stroke-width="1"/>
+<text x="492" y="190.38155049864216" font-size="11" fill="#666666" text-anchor="end">20</text>
+<line x1="498" y1="140.61844950135784" x2="838" y2="140.61844950135784" stroke="#e7e7e7" stroke-width="1"/>
+<text x="492" y="144.61844950135784" font-size="11" fill="#666666" text-anchor="end">50</text>
+<line x1="498" y1="106" x2="838" y2="106" stroke="#e7e7e7" stroke-width="1"/>
+<text x="492" y="110" font-size="11" fill="#666666" text-anchor="end">100</text>
+<line x1="498" y1="336" x2="498" y2="340" stroke="#c2c2c2" stroke-width="1"/>
+<text x="498" y="353" font-size="11" fill="#666666" text-anchor="middle">0.5</text>
+<line x1="566" y1="336" x2="566" y2="340" stroke="#c2c2c2" stroke-width="1"/>
+<text x="566" y="353" font-size="11" fill="#666666" text-anchor="middle">1</text>
+<line x1="634" y1="336" x2="634" y2="340" stroke="#c2c2c2" stroke-width="1"/>
+<text x="634" y="353" font-size="11" fill="#666666" text-anchor="middle">2</text>
+<line x1="702" y1="336" x2="702" y2="340" stroke="#c2c2c2" stroke-width="1"/>
+<text x="702" y="353" font-size="11" fill="#666666" text-anchor="middle">4</text>
+<line x1="770" y1="336" x2="770" y2="340" stroke="#c2c2c2" stroke-width="1"/>
+<text x="770" y="353" font-size="11" fill="#666666" text-anchor="middle">8</text>
+<line x1="838" y1="336" x2="838" y2="340" stroke="#c2c2c2" stroke-width="1"/>
+<text x="838" y="353" font-size="11" fill="#666666" text-anchor="middle">16</text>
+<line x1="498" y1="336" x2="838" y2="336" stroke="#c2c2c2" stroke-width="1"/>
+<text x="668" y="370" font-size="11" fill="#666666" text-anchor="middle">Taille de cellule, en diamètres moyens (log)</text>
+<text x="454" y="221" font-size="11" fill="#666666" text-anchor="middle" transform="rotate(-90 454 221)">µs / requête</text>
+<path d="M498.0,206.8 L566.0,275.2 L605.8,290.6 L634.0,271.9 L673.8,296.8 L702.0,298.6 L770.0,288.5 L838.0,260.4" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="498.0" cy="206.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 0.5 → 13.3 µs</title></circle>
+<circle cx="566.0" cy="275.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 1 → 3.38 µs</title></circle>
+<circle cx="605.8" cy="290.6" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 1.5 → 2.48 µs</title></circle>
+<circle cx="634.0" cy="271.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 2 → 3.61 µs</title></circle>
+<circle cx="673.8" cy="296.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 3 → 2.19 µs</title></circle>
+<circle cx="702.0" cy="298.6" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 4 → 2.12 µs</title></circle>
+<circle cx="770.0" cy="288.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 8 → 2.59 µs</title></circle>
+<circle cx="838.0" cy="260.4" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 16 → 4.55 µs</title></circle>
+<path d="M498.0,121.9 L566.0,195.1 L605.8,225.6 L634.0,251.2 L673.8,266.6 L702.0,278.0 L770.0,271.1 L838.0,240.6" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="498.0" cy="121.9" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 0.5 → 72.7 µs</title></circle>
+<circle cx="566.0" cy="195.1" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 1 → 16.8 µs</title></circle>
+<circle cx="605.8" cy="225.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 1.5 → 9.12 µs</title></circle>
+<circle cx="634.0" cy="251.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 2 → 5.46 µs</title></circle>
+<circle cx="673.8" cy="266.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 3 → 4.02 µs</title></circle>
+<circle cx="702.0" cy="278.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 4 → 3.19 µs</title></circle>
+<circle cx="770.0" cy="271.1" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 8 → 3.67 µs</title></circle>
+<circle cx="838.0" cy="240.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 16 → 6.76 µs</title></circle>
+<text x="68" y="412" font-size="13" font-weight="600" fill="#191919">Amas, tailles homogènes</text>
+<line x1="68" y1="652" x2="408" y2="652" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62" y="656" font-size="11" fill="#666666" text-anchor="end">1</text>
+<line x1="68" y1="615.4207038048258" x2="408" y2="615.4207038048258" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62" y="619.4207038048258" font-size="11" fill="#666666" text-anchor="end">3</text>
+<line x1="68" y1="575.3333333333334" x2="408" y2="575.3333333333334" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62" y="579.3333333333334" font-size="11" fill="#666666" text-anchor="end">10</text>
+<line x1="68" y1="538.7540371381592" x2="408" y2="538.7540371381592" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62" y="542.7540371381592" font-size="11" fill="#666666" text-anchor="end">30</text>
+<line x1="68" y1="498.6666666666667" x2="408" y2="498.6666666666667" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62" y="502.6666666666667" font-size="11" fill="#666666" text-anchor="end">100</text>
+<line x1="68" y1="462.08737047149253" x2="408" y2="462.08737047149253" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62" y="466.08737047149253" font-size="11" fill="#666666" text-anchor="end">300</text>
+<line x1="68" y1="422" x2="408" y2="422" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62" y="426" font-size="11" fill="#666666" text-anchor="end">1K</text>
+<line x1="68" y1="652" x2="68" y2="656" stroke="#c2c2c2" stroke-width="1"/>
+<text x="68" y="669" font-size="11" fill="#666666" text-anchor="middle">0.5</text>
+<line x1="136" y1="652" x2="136" y2="656" stroke="#c2c2c2" stroke-width="1"/>
+<text x="136" y="669" font-size="11" fill="#666666" text-anchor="middle">1</text>
+<line x1="204" y1="652" x2="204" y2="656" stroke="#c2c2c2" stroke-width="1"/>
+<text x="204" y="669" font-size="11" fill="#666666" text-anchor="middle">2</text>
+<line x1="272" y1="652" x2="272" y2="656" stroke="#c2c2c2" stroke-width="1"/>
+<text x="272" y="669" font-size="11" fill="#666666" text-anchor="middle">4</text>
+<line x1="340" y1="652" x2="340" y2="656" stroke="#c2c2c2" stroke-width="1"/>
+<text x="340" y="669" font-size="11" fill="#666666" text-anchor="middle">8</text>
+<line x1="408" y1="652" x2="408" y2="656" stroke="#c2c2c2" stroke-width="1"/>
+<text x="408" y="669" font-size="11" fill="#666666" text-anchor="middle">16</text>
+<line x1="68" y1="652" x2="408" y2="652" stroke="#c2c2c2" stroke-width="1"/>
+<text x="238" y="686" font-size="11" fill="#666666" text-anchor="middle">Taille de cellule, en diamètres moyens (log)</text>
+<text x="24" y="537" font-size="11" fill="#666666" text-anchor="middle" transform="rotate(-90 24 537)">µs / requête</text>
+<path d="M68.0,549.9 L136.0,578.4 L175.8,587.9 L204.0,593.4 L243.8,600.0 L272.0,601.2 L340.0,595.0 L408.0,586.1" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="68.0" cy="549.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 0.5 → 21.5 µs</title></circle>
+<circle cx="136.0" cy="578.4" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 1 → 9.11 µs</title></circle>
+<circle cx="175.8" cy="587.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 1.5 → 6.85 µs</title></circle>
+<circle cx="204.0" cy="593.4" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 2 → 5.81 µs</title></circle>
+<circle cx="243.8" cy="600.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 3 → 4.77 µs</title></circle>
+<circle cx="272.0" cy="601.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 4 → 4.59 µs</title></circle>
+<circle cx="340.0" cy="595.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 8 → 5.53 µs</title></circle>
+<circle cx="408.0" cy="586.1" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 16 → 7.24 µs</title></circle>
+<path d="M68.0,492.1 L136.0,538.0 L175.8,559.8 L204.0,572.3 L243.8,583.1 L272.0,586.3 L340.0,577.7 L408.0,574.0" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="68.0" cy="492.1" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 0.5 → 122 µs</title></circle>
+<circle cx="136.0" cy="538.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 1 → 30.7 µs</title></circle>
+<circle cx="175.8" cy="559.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 1.5 → 16.0 µs</title></circle>
+<circle cx="204.0" cy="572.3" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 2 → 11.0 µs</title></circle>
+<circle cx="243.8" cy="583.1" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 3 → 7.91 µs</title></circle>
+<circle cx="272.0" cy="586.3" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 4 → 7.20 µs</title></circle>
+<circle cx="340.0" cy="577.7" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 8 → 9.30 µs</title></circle>
+<circle cx="408.0" cy="574.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 16 → 10.4 µs</title></circle>
+<text x="498" y="412" font-size="13" font-weight="600" fill="#191919">Amas, tailles variables</text>
+<line x1="498" y1="652" x2="838" y2="652" stroke="#e7e7e7" stroke-width="1"/>
+<text x="492" y="656" font-size="11" fill="#666666" text-anchor="end">1</text>
+<line x1="498" y1="617.3815504986421" x2="838" y2="617.3815504986421" stroke="#e7e7e7" stroke-width="1"/>
+<text x="492" y="621.3815504986421" font-size="11" fill="#666666" text-anchor="end">2</text>
+<line x1="498" y1="571.6184495013579" x2="838" y2="571.6184495013579" stroke="#e7e7e7" stroke-width="1"/>
+<text x="492" y="575.6184495013579" font-size="11" fill="#666666" text-anchor="end">5</text>
+<line x1="498" y1="537" x2="838" y2="537" stroke="#e7e7e7" stroke-width="1"/>
+<text x="492" y="541" font-size="11" fill="#666666" text-anchor="end">10</text>
+<line x1="498" y1="502.3815504986421" x2="838" y2="502.3815504986421" stroke="#e7e7e7" stroke-width="1"/>
+<text x="492" y="506.3815504986421" font-size="11" fill="#666666" text-anchor="end">20</text>
+<line x1="498" y1="456.6184495013579" x2="838" y2="456.6184495013579" stroke="#e7e7e7" stroke-width="1"/>
+<text x="492" y="460.6184495013579" font-size="11" fill="#666666" text-anchor="end">50</text>
+<line x1="498" y1="422" x2="838" y2="422" stroke="#e7e7e7" stroke-width="1"/>
+<text x="492" y="426" font-size="11" fill="#666666" text-anchor="end">100</text>
+<line x1="498" y1="652" x2="498" y2="656" stroke="#c2c2c2" stroke-width="1"/>
+<text x="498" y="669" font-size="11" fill="#666666" text-anchor="middle">0.5</text>
+<line x1="566" y1="652" x2="566" y2="656" stroke="#c2c2c2" stroke-width="1"/>
+<text x="566" y="669" font-size="11" fill="#666666" text-anchor="middle">1</text>
+<line x1="634" y1="652" x2="634" y2="656" stroke="#c2c2c2" stroke-width="1"/>
+<text x="634" y="669" font-size="11" fill="#666666" text-anchor="middle">2</text>
+<line x1="702" y1="652" x2="702" y2="656" stroke="#c2c2c2" stroke-width="1"/>
+<text x="702" y="669" font-size="11" fill="#666666" text-anchor="middle">4</text>
+<line x1="770" y1="652" x2="770" y2="656" stroke="#c2c2c2" stroke-width="1"/>
+<text x="770" y="669" font-size="11" fill="#666666" text-anchor="middle">8</text>
+<line x1="838" y1="652" x2="838" y2="656" stroke="#c2c2c2" stroke-width="1"/>
+<text x="838" y="669" font-size="11" fill="#666666" text-anchor="middle">16</text>
+<line x1="498" y1="652" x2="838" y2="652" stroke="#c2c2c2" stroke-width="1"/>
+<text x="668" y="686" font-size="11" fill="#666666" text-anchor="middle">Taille de cellule, en diamètres moyens (log)</text>
+<text x="454" y="537" font-size="11" fill="#666666" text-anchor="middle" transform="rotate(-90 454 537)">µs / requête</text>
+<path d="M498.0,514.7 L566.0,549.6 L605.8,558.6 L634.0,548.5 L673.8,560.6 L702.0,562.8 L770.0,553.4 L838.0,534.6" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="498.0" cy="514.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 0.5 → 15.6 µs</title></circle>
+<circle cx="566.0" cy="549.6" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 1 → 7.77 µs</title></circle>
+<circle cx="605.8" cy="558.6" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 1.5 → 6.49 µs</title></circle>
+<circle cx="634.0" cy="548.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 2 → 7.95 µs</title></circle>
+<circle cx="673.8" cy="560.6" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 3 → 6.23 µs</title></circle>
+<circle cx="702.0" cy="562.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 4 → 5.97 µs</title></circle>
+<circle cx="770.0" cy="553.4" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 8 → 7.20 µs</title></circle>
+<circle cx="838.0" cy="534.6" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 16 → 10.5 µs</title></circle>
+<path d="M498.0,432.6 L566.0,497.6 L605.8,524.3 L634.0,528.8 L673.8,532.4 L702.0,543.4 L770.0,540.6 L838.0,519.2" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="498.0" cy="432.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 0.5 → 80.9 µs</title></circle>
+<circle cx="566.0" cy="497.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 1 → 22.0 µs</title></circle>
+<circle cx="605.8" cy="524.3" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 1.5 → 12.9 µs</title></circle>
+<circle cx="634.0" cy="528.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 2 → 11.8 µs</title></circle>
+<circle cx="673.8" cy="532.4" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 3 → 11.0 µs</title></circle>
+<circle cx="702.0" cy="543.4" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 4 → 8.80 µs</title></circle>
+<circle cx="770.0" cy="540.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 8 → 9.31 µs</title></circle>
+<circle cx="838.0" cy="519.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 16 → 14.3 µs</title></circle>
+</svg>

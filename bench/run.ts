@@ -87,7 +87,7 @@ export interface ResultRow {
   updateMs: number;
   frameCollisionMs: number;
   frameMs: number;
-  /** Statistiques propres à la structure (profondeur, échanges...). */
+  /** Statistiques propres à la structure (profondeur, nombre d'échanges, etc.). */
   extra: Record<string, number>;
 }
 
@@ -238,10 +238,28 @@ function fmt(v: number, digits = 2): string {
   return Number.isFinite(v) ? v.toFixed(digits) : '-';
 }
 
+/**
+ * Échauffement global : chaque structure exécute toutes ses opérations sur
+ * plusieurs scènes avant la première mesure, pour que le compilateur à la
+ * volée ait optimisé le code. Sans cela, les premières mesures (petits N du
+ * premier scénario) seraient faussées par l'interprétation du code froid.
+ */
+function warmUp(): void {
+  for (const sc of SCENARIOS) {
+    const base = generateWorld({ count: 3000, distribution: sc.distribution, sizes: sc.sizes, seed: 1 });
+    const queries = makeQueries(base, 1);
+    for (const entry of SELECTED) {
+      for (let rep = 0; rep < 3; rep++) runOne(entry, base, queries, 'main', sc.distribution, sc.sizes, 1, true);
+    }
+  }
+}
+
 function main(): void {
   if (!gcAvailable) console.warn('Attention : lancer avec --expose-gc pour mesurer la mémoire.');
   const rows: ResultRow[] = [];
   const t0 = now();
+  warmUp();
+  console.log(`Échauffement terminé (${((now() - t0) / 1000).toFixed(1)} s).`);
 
   // Expérience principale.
   for (const sc of SCENARIOS) {

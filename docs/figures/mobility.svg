@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="862" height="388" viewBox="0 0 862 388" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-label="Coût de mise à jour selon la part d'objets mobiles (N = 20000)">
+<title>Coût de mise à jour selon la part d'objets mobiles (N = 20000)</title>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="10" y="22" font-size="16" font-weight="600" fill="#191919">Coût de mise à jour selon la part d'objets mobiles (N = 20000)</text>
+<text x="10" y="41" font-size="12" fill="#666666">Médiane par image, en millisecondes (axe y log) ; 0 % = scène figée</text>
+<line x1="10" y1="60" x2="26" y2="60" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="18" cy="60" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="32" y="64" font-size="12" fill="#666666">Grille uniforme</text>
+<line x1="139" y1="60" x2="155" y2="60" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<circle cx="147" cy="60" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="161" y="64" font-size="12" fill="#666666">Spatial hash</text>
+<line x1="248.2" y1="60" x2="264.2" y2="60" stroke="#00b894" stroke-width="2" stroke-linecap="round"/>
+<circle cx="256.2" cy="60" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<text x="270.2" y="64" font-size="12" fill="#666666">Quadtree lâche</text>
+<line x1="370.59999999999997" y1="60" x2="386.59999999999997" y2="60" stroke="#f2a600" stroke-width="2" stroke-linecap="round"/>
+<circle cx="378.59999999999997" cy="60" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<text x="392.59999999999997" y="64" font-size="12" fill="#666666">Kd-tree</text>
+<line x1="446.79999999999995" y1="60" x2="462.79999999999995" y2="60" stroke="#ee7fac" stroke-width="2" stroke-linecap="round"/>
+<circle cx="454.79999999999995" cy="60" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"/>
+<text x="468.79999999999995" y="64" font-size="12" fill="#666666">BVH dynamique</text>
+<line x1="562.5999999999999" y1="60" x2="578.5999999999999" y2="60" stroke="#008a17" stroke-width="2" stroke-linecap="round"/>
+<circle cx="570.5999999999999" cy="60" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"/>
+<text x="584.5999999999999" y="64" font-size="12" fill="#666666">Sweep and Prune</text>
+<text x="68" y="96" font-size="13" font-weight="600" fill="#191919">Uniforme, tailles homogènes</text>
+<line x1="68" y1="336" x2="408" y2="336" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62" y="340" font-size="11" fill="#666666" text-anchor="end">0.0001</text>
+<line x1="68" y1="290" x2="408" y2="290" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62" y="294" font-size="11" fill="#666666" text-anchor="end">0.001</text>
+<line x1="68" y1="244" x2="408" y2="244" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62" y="248" font-size="11" fill="#666666" text-anchor="end">0.01</text>
+<line x1="68" y1="198" x2="408" y2="198" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62" y="202" font-size="11" fill="#666666" text-anchor="end">0.1</text>
+<line x1="68" y1="152" x2="408" y2="152" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62" y="156" font-size="11" fill="#666666" text-anchor="end">1</text>
+<line x1="68" y1="106" x2="408" y2="106" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62" y="110" font-size="11" fill="#666666" text-anchor="end">10</text>
+<line x1="80.5925925925926" y1="336" x2="80.5925925925926" y2="340" stroke="#c2c2c2" stroke-width="1"/>
+<text x="80.5925925925926" y="353" font-size="11" fill="#666666" text-anchor="middle">0 %</text>
+<line x1="185.5308641975309" y1="336" x2="185.5308641975309" y2="340" stroke="#c2c2c2" stroke-width="1"/>
+<text x="185.5308641975309" y="353" font-size="11" fill="#666666" text-anchor="middle">10 %</text>
+<line x1="290.46913580246917" y1="336" x2="290.46913580246917" y2="340" stroke="#c2c2c2" stroke-width="1"/>
+<text x="290.46913580246917" y="353" font-size="11" fill="#666666" text-anchor="middle">50 %</text>
+<line x1="395.4074074074074" y1="336" x2="395.4074074074074" y2="340" stroke="#c2c2c2" stroke-width="1"/>
+<text x="395.4074074074074" y="353" font-size="11" fill="#666666" text-anchor="middle">100 %</text>
+<line x1="68" y1="336" x2="408" y2="336" stroke="#c2c2c2" stroke-width="1"/>
+<text x="238" y="370" font-size="11" fill="#666666" text-anchor="middle">Part d'objets mobiles (%)</text>
+<text x="24" y="221" font-size="11" fill="#666666" text-anchor="middle" transform="rotate(-90 24 221)">ms / image</text>
+<path d="M80.6,322.2 L185.5,198.0 L290.5,176.1 L395.4,160.8" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="80.6" cy="322.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 0 % → 0.00020 ms</title></circle>
+<circle cx="185.5" cy="198.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 10 % → 0.10 ms</title></circle>
+<circle cx="290.5" cy="176.1" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 50 % → 0.30 ms</title></circle>
+<circle cx="395.4" cy="160.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 100 % → 0.64 ms</title></circle>
+<path d="M80.6,306.0 L185.5,196.6 L290.5,168.9 L395.4,155.2" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="80.6" cy="306.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 0 % → 0.00045 ms</title></circle>
+<circle cx="185.5" cy="196.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 10 % → 0.11 ms</title></circle>
+<circle cx="290.5" cy="168.9" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 50 % → 0.43 ms</title></circle>
+<circle cx="395.4" cy="155.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 100 % → 0.85 ms</title></circle>
+<path d="M80.6,297.1 L185.5,193.9 L290.5,167.1 L395.4,156.6" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="80.6" cy="297.1" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Quadtree lâche : 0 % → 0.00070 ms</title></circle>
+<circle cx="185.5" cy="193.9" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Quadtree lâche : 10 % → 0.12 ms</title></circle>
+<circle cx="290.5" cy="167.1" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Quadtree lâche : 50 % → 0.47 ms</title></circle>
+<circle cx="395.4" cy="156.6" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Quadtree lâche : 100 % → 0.79 ms</title></circle>
+<path d="M80.6,317.7 L185.5,111.7 L290.5,111.9 L395.4,112.6" fill="none" stroke="#f2a600" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="80.6" cy="317.7" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>Kd-tree : 0 % → 0.00025 ms</title></circle>
+<circle cx="185.5" cy="111.7" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>Kd-tree : 10 % → 7.51 ms</title></circle>
+<circle cx="290.5" cy="111.9" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>Kd-tree : 50 % → 7.45 ms</title></circle>
+<circle cx="395.4" cy="112.6" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>Kd-tree : 100 % → 7.20 ms</title></circle>
+<path d="M80.6,293.2 L185.5,163.7 L290.5,137.5 L395.4,123.2" fill="none" stroke="#ee7fac" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="80.6" cy="293.2" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"><title>BVH dynamique : 0 % → 0.00085 ms</title></circle>
+<circle cx="185.5" cy="163.7" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"><title>BVH dynamique : 10 % → 0.56 ms</title></circle>
+<circle cx="290.5" cy="137.5" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"><title>BVH dynamique : 50 % → 2.06 ms</title></circle>
+<circle cx="395.4" cy="123.2" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"><title>BVH dynamique : 100 % → 4.22 ms</title></circle>
+<path d="M80.6,298.6 L185.5,179.2 L290.5,165.4 L395.4,161.2" fill="none" stroke="#008a17" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="80.6" cy="298.6" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"><title>Sweep and Prune : 0 % → 0.00065 ms</title></circle>
+<circle cx="185.5" cy="179.2" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"><title>Sweep and Prune : 10 % → 0.26 ms</title></circle>
+<circle cx="290.5" cy="165.4" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"><title>Sweep and Prune : 50 % → 0.51 ms</title></circle>
+<circle cx="395.4" cy="161.2" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"><title>Sweep and Prune : 100 % → 0.63 ms</title></circle>
+<text x="498" y="96" font-size="13" font-weight="600" fill="#191919">Amas, tailles variables</text>
+<line x1="498" y1="336" x2="838" y2="336" stroke="#e7e7e7" stroke-width="1"/>
+<text x="492" y="340" font-size="11" fill="#666666" text-anchor="end">0.001</text>
+<line x1="498" y1="308.5655278536194" x2="838" y2="308.5655278536194" stroke="#e7e7e7" stroke-width="1"/>
+<text x="492" y="312.5655278536194" font-size="11" fill="#666666" text-anchor="end">0.003</text>
+<line x1="498" y1="278.5" x2="838" y2="278.5" stroke="#e7e7e7" stroke-width="1"/>
+<text x="492" y="282.5" font-size="11" fill="#666666" text-anchor="end">0.01</text>
+<line x1="498" y1="251.06552785361941" x2="838" y2="251.06552785361941" stroke="#e7e7e7" stroke-width="1"/>
+<text x="492" y="255.06552785361941" font-size="11" fill="#666666" text-anchor="end">0.03</text>
+<line x1="498" y1="221" x2="838" y2="221" stroke="#e7e7e7" stroke-width="1"/>
+<text x="492" y="225" font-size="11" fill="#666666" text-anchor="end">0.1</text>
+<line x1="498" y1="193.56552785361941" x2="838" y2="193.56552785361941" stroke="#e7e7e7" stroke-width="1"/>
+<text x="492" y="197.56552785361941" font-size="11" fill="#666666" text-anchor="end">0.3</text>
+<line x1="498" y1="163.5" x2="838" y2="163.5" stroke="#e7e7e7" stroke-width="1"/>
+<text x="492" y="167.5" font-size="11" fill="#666666" text-anchor="end">1</text>
+<line x1="498" y1="136.06552785361941" x2="838" y2="136.06552785361941" stroke="#e7e7e7" stroke-width="1"/>
+<text x="492" y="140.06552785361941" font-size="11" fill="#666666" text-anchor="end">3</text>
+<line x1="498" y1="106" x2="838" y2="106" stroke="#e7e7e7" stroke-width="1"/>
+<text x="492" y="110" font-size="11" fill="#666666" text-anchor="end">10</text>
+<line x1="510.5925925925926" y1="336" x2="510.5925925925926" y2="340" stroke="#c2c2c2" stroke-width="1"/>
+<text x="510.5925925925926" y="353" font-size="11" fill="#666666" text-anchor="middle">0 %</text>
+<line x1="615.5308641975308" y1="336" x2="615.5308641975308" y2="340" stroke="#c2c2c2" stroke-width="1"/>
+<text x="615.5308641975308" y="353" font-size="11" fill="#666666" text-anchor="middle">10 %</text>
+<line x1="720.4691358024692" y1="336" x2="720.4691358024692" y2="340" stroke="#c2c2c2" stroke-width="1"/>
+<text x="720.4691358024692" y="353" font-size="11" fill="#666666" text-anchor="middle">50 %</text>
+<line x1="825.4074074074074" y1="336" x2="825.4074074074074" y2="340" stroke="#c2c2c2" stroke-width="1"/>
+<text x="825.4074074074074" y="353" font-size="11" fill="#666666" text-anchor="middle">100 %</text>
+<line x1="498" y1="336" x2="838" y2="336" stroke="#c2c2c2" stroke-width="1"/>
+<text x="668" y="370" font-size="11" fill="#666666" text-anchor="middle">Part d'objets mobiles (%)</text>
+<text x="454" y="221" font-size="11" fill="#666666" text-anchor="middle" transform="rotate(-90 454 221)">ms / image</text>
+<path d="M510.6,328.5 L615.5,216.2 L720.5,188.1 L825.4,173.0" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="510.6" cy="328.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 0 % → 0.0013 ms</title></circle>
+<circle cx="615.5" cy="216.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 10 % → 0.12 ms</title></circle>
+<circle cx="720.5" cy="188.1" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 50 % → 0.37 ms</title></circle>
+<circle cx="825.4" cy="173.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Grille uniforme : 100 % → 0.68 ms</title></circle>
+<path d="M510.6,333.6 L615.5,205.5 L720.5,174.1 L825.4,162.5" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="510.6" cy="333.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 0 % → 0.0011 ms</title></circle>
+<circle cx="615.5" cy="205.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 10 % → 0.19 ms</title></circle>
+<circle cx="720.5" cy="174.1" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 50 % → 0.65 ms</title></circle>
+<circle cx="825.4" cy="162.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Spatial hash : 100 % → 1.04 ms</title></circle>
+<path d="M510.6,328.5 L615.5,201.5 L720.5,167.5 L825.4,156.4" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="510.6" cy="328.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Quadtree lâche : 0 % → 0.0013 ms</title></circle>
+<circle cx="615.5" cy="201.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Quadtree lâche : 10 % → 0.22 ms</title></circle>
+<circle cx="720.5" cy="167.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Quadtree lâche : 50 % → 0.85 ms</title></circle>
+<circle cx="825.4" cy="156.4" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Quadtree lâche : 100 % → 1.33 ms</title></circle>
+<path d="M510.6,325.9 L615.5,114.5 L720.5,114.7 L825.4,114.9" fill="none" stroke="#f2a600" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="510.6" cy="325.9" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>Kd-tree : 0 % → 0.0015 ms</title></circle>
+<circle cx="615.5" cy="114.5" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>Kd-tree : 10 % → 7.11 ms</title></circle>
+<circle cx="720.5" cy="114.7" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>Kd-tree : 50 % → 7.07 ms</title></circle>
+<circle cx="825.4" cy="114.9" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>Kd-tree : 100 % → 7.01 ms</title></circle>
+<path d="M510.6,327.6 L615.5,174.2 L720.5,134.6 L825.4,118.2" fill="none" stroke="#ee7fac" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="510.6" cy="327.6" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"><title>BVH dynamique : 0 % → 0.0014 ms</title></circle>
+<circle cx="615.5" cy="174.2" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"><title>BVH dynamique : 10 % → 0.65 ms</title></circle>
+<circle cx="720.5" cy="134.6" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"><title>BVH dynamique : 50 % → 3.19 ms</title></circle>
+<circle cx="825.4" cy="118.2" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"><title>BVH dynamique : 100 % → 6.14 ms</title></circle>
+<path d="M510.6,328.5 L615.5,199.0 L720.5,181.3 L825.4,175.9" fill="none" stroke="#008a17" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="510.6" cy="328.5" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"><title>Sweep and Prune : 0 % → 0.0013 ms</title></circle>
+<circle cx="615.5" cy="199.0" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"><title>Sweep and Prune : 10 % → 0.24 ms</title></circle>
+<circle cx="720.5" cy="181.3" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"><title>Sweep and Prune : 50 % → 0.49 ms</title></circle>
+<circle cx="825.4" cy="175.9" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"><title>Sweep and Prune : 100 % → 0.61 ms</title></circle>
+</svg>

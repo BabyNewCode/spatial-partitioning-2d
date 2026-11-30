@@ -54,8 +54,8 @@ L'interface [src/core/SpatialIndex.ts](../src/core/SpatialIndex.ts) est commune 
 |---|---|
 | `build(world)` | Construction complète |
 | `update()` | Synchronisation après un pas de simulation (objets listés dans `world.moved`) |
-| `queryRect(...)` | Objets dont le disque intersecte le rectangle |
-| `queryCircle(...)` | Objets dont le disque intersecte le cercle |
+| `queryRect(minX, minY, maxX, maxY)` | Objets dont le disque intersecte le rectangle |
+| `queryCircle(cx, cy, rayon)` | Objets dont le disque intersecte le cercle |
 | `nearest(px, py, k)` | k objets dont le **centre** est le plus proche, triés ; égalités départagées par identifiant |
 | `collisions()` | Toutes les paires de disques qui se touchent ou se recouvrent, chacune une fois, sous la forme (min, max) |
 | `memoryBytes()` | Estimation de la mémoire propre à la structure |

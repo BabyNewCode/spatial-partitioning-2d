@@ -40,7 +40,7 @@ export interface MeasureOptions {
  */
 export function measure(fn: () => void, options: MeasureOptions = {}, setup?: () => void): number {
   const minReps = options.minReps ?? 3;
-  const maxReps = options.maxReps ?? 15;
+  const maxReps = options.maxReps ?? 100;
   const budget = options.budgetMs ?? 250;
   const times: number[] = [];
   let spent = 0;
