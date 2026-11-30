@@ -1,0 +1,5 @@
+node_modules/
+dist-viz/
+coverage/
+*.log
+.DS_Store
