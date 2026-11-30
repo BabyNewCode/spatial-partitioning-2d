@@ -59,6 +59,10 @@ export class SweepAndPrune implements SpatialIndex {
    * pour la retrier.
    */
   update(): void {
+    if (this.world.movedCount === 0) {
+      this.lastSwaps = 0;
+      return;
+    }
     const { x, r, count: n } = this.world;
     const order = this.order;
     const keys = this.keys;

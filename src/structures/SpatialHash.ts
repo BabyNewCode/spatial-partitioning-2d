@@ -50,8 +50,14 @@ export class SpatialHash implements SpatialIndex {
   private occMaxY = -1;
   private marker = new VisitMarker();
   private heap = new KnnHeap();
+  /** Tampon des objets d'une cellule (évite une allocation par cellule). */
+  private found: number[] = [];
 
-  constructor(private readonly options: HashOptions = {}) {}
+  private readonly options: HashOptions;
+
+  constructor(options: HashOptions = {}) {
+    this.options = options;
+  }
 
   private hash(cx: number, cy: number): number {
     return ((Math.imul(cx, P1) ^ Math.imul(cy, P2)) >>> 0) % this.tableSize;
@@ -139,42 +145,53 @@ export class SpatialHash implements SpatialIndex {
     }
   }
 
-  /** Visite les objets de la cellule (cx, cy) non encore marqués. */
-  private forEachInCell(cx: number, cy: number, marks: Uint32Array, gen: number, fn: (i: number) => void): void {
+  /**
+   * Entrées de la cellule (cx, cy) : le seau est parcouru et les entrées
+   * d'autres cellules tombées dans le même seau sont ignorées. Renvoie les
+   * objets non encore marqués dans `found` (tampon réutilisé).
+   */
+  private cellObjects(cx: number, cy: number, gen: number): number {
+    const found = this.found;
+    found.length = 0;
     const bucket = this.buckets[this.hash(cx, cy)];
-    if (bucket === undefined) return;
+    if (bucket === undefined) return 0;
+    const marks = this.marker.array;
     for (let k = 0; k < bucket.length; k += 3) {
       if (bucket[k + 1] !== cx || bucket[k + 2] !== cy) continue; // autre cellule, même seau
       const i = bucket[k];
       if (marks[i] === gen) continue;
       marks[i] = gen;
-      fn(i);
+      found.push(i);
     }
+    return found.length;
   }
 
   queryRect(minX: number, minY: number, maxX: number, maxY: number, out: number[]): number[] {
     out.length = 0;
     if (this.world.count === 0 || minX > maxX || minY > maxY) return out;
     const { x, y, r } = this.world;
-    const marks = this.marker.array;
     const gen = this.marker.begin();
     const inv = this.inv;
+    const found = this.found;
     // On restreint la plage aux cellules occupées (requêtes hors du monde).
     const ax = Math.max(Math.floor(minX * inv), this.occMinX);
     const ay = Math.max(Math.floor(minY * inv), this.occMinY);
     const bx = Math.min(Math.floor(maxX * inv), this.occMaxX);
     const by = Math.min(Math.floor(maxY * inv), this.occMaxY);
-    const test = (i: number): void => {
-      const xi = x[i];
-      const yi = y[i];
-      const px = xi < minX ? minX : xi > maxX ? maxX : xi;
-      const py = yi < minY ? minY : yi > maxY ? maxY : yi;
-      const dx = xi - px;
-      const dy = yi - py;
-      if (dx * dx + dy * dy <= r[i] * r[i]) out.push(i);
-    };
     for (let cy = ay; cy <= by; cy++) {
-      for (let cx = ax; cx <= bx; cx++) this.forEachInCell(cx, cy, marks, gen, test);
+      for (let cx = ax; cx <= bx; cx++) {
+        const m = this.cellObjects(cx, cy, gen);
+        for (let k = 0; k < m; k++) {
+          const i = found[k];
+          const xi = x[i];
+          const yi = y[i];
+          const px = xi < minX ? minX : xi > maxX ? maxX : xi;
+          const py = yi < minY ? minY : yi > maxY ? maxY : yi;
+          const dx = xi - px;
+          const dy = yi - py;
+          if (dx * dx + dy * dy <= r[i] * r[i]) out.push(i);
+        }
+      }
     }
     return out;
   }
@@ -183,23 +200,40 @@ export class SpatialHash implements SpatialIndex {
     out.length = 0;
     if (this.world.count === 0) return out;
     const { x, y, r } = this.world;
-    const marks = this.marker.array;
     const gen = this.marker.begin();
     const inv = this.inv;
+    const found = this.found;
     const ax = Math.max(Math.floor((qx - radius) * inv), this.occMinX);
     const ay = Math.max(Math.floor((qy - radius) * inv), this.occMinY);
     const bx = Math.min(Math.floor((qx + radius) * inv), this.occMaxX);
     const by = Math.min(Math.floor((qy + radius) * inv), this.occMaxY);
-    const test = (i: number): void => {
-      const dx = x[i] - qx;
-      const dy = y[i] - qy;
-      const rr = r[i] + radius;
-      if (dx * dx + dy * dy <= rr * rr) out.push(i);
-    };
     for (let cy = ay; cy <= by; cy++) {
-      for (let cx = ax; cx <= bx; cx++) this.forEachInCell(cx, cy, marks, gen, test);
+      for (let cx = ax; cx <= bx; cx++) {
+        const m = this.cellObjects(cx, cy, gen);
+        for (let k = 0; k < m; k++) {
+          const i = found[k];
+          const dx = x[i] - qx;
+          const dy = y[i] - qy;
+          const rr = r[i] + radius;
+          if (dx * dx + dy * dy <= rr * rr) out.push(i);
+        }
+      }
     }
     return out;
+  }
+
+  /** Propose au tas les objets de la cellule (cx, cy) si elle est dans l'étendue occupée. */
+  private knnCell(cx: number, cy: number, px: number, py: number, gen: number): void {
+    if (cx < this.occMinX || cx > this.occMaxX || cy < this.occMinY || cy > this.occMaxY) return;
+    const m = this.cellObjects(cx, cy, gen);
+    const { x, y } = this.world;
+    const found = this.found;
+    for (let k = 0; k < m; k++) {
+      const i = found[k];
+      const dx = x[i] - px;
+      const dy = y[i] - py;
+      this.heap.offer(dx * dx + dy * dy, i);
+    }
   }
 
   /** Même recherche par anneaux que la grille, bornée par l'étendue occupée. */
@@ -208,39 +242,27 @@ export class SpatialHash implements SpatialIndex {
     const heap = this.heap;
     heap.reset(Math.max(0, Math.min(k, world.count)));
     if (heap.full) return heap.drainSorted(out);
-    const { x, y } = world;
-    const marks = this.marker.array;
     const gen = this.marker.begin();
     const cs = this.cellSize;
     const pcx = Math.floor(px * this.inv);
     const pcy = Math.floor(py * this.inv);
     const { occMinX, occMinY, occMaxX, occMaxY } = this;
-    const offer = (i: number): void => {
-      const dx = x[i] - px;
-      const dy = y[i] - py;
-      heap.offer(dx * dx + dy * dy, i);
-    };
-    const visit = (cx: number, cy: number): void => {
-      if (cx >= occMinX && cx <= occMaxX && cy >= occMinY && cy <= occMaxY) {
-        this.forEachInCell(cx, cy, marks, gen, offer);
-      }
-    };
     for (let ring = 0; ; ring++) {
       const x0 = pcx - ring;
       const x1 = pcx + ring;
       const y0 = pcy - ring;
       const y1 = pcy + ring;
       if (ring === 0) {
-        visit(pcx, pcy);
+        this.knnCell(pcx, pcy, px, py, gen);
       } else {
         const cx0 = Math.max(occMinX, x0);
         const cx1 = Math.min(occMaxX, x1);
-        if (y0 >= occMinY) for (let cx = cx0; cx <= cx1; cx++) visit(cx, y0);
-        if (y1 <= occMaxY) for (let cx = cx0; cx <= cx1; cx++) visit(cx, y1);
+        if (y0 >= occMinY) for (let cx = cx0; cx <= cx1; cx++) this.knnCell(cx, y0, px, py, gen);
+        if (y1 <= occMaxY) for (let cx = cx0; cx <= cx1; cx++) this.knnCell(cx, y1, px, py, gen);
         const cy0 = Math.max(occMinY, y0 + 1);
         const cy1 = Math.min(occMaxY, y1 - 1);
-        if (x0 >= occMinX) for (let cy = cy0; cy <= cy1; cy++) visit(x0, cy);
-        if (x1 <= occMaxX) for (let cy = cy0; cy <= cy1; cy++) visit(x1, cy);
+        if (x0 >= occMinX) for (let cy = cy0; cy <= cy1; cy++) this.knnCell(x0, cy, px, py, gen);
+        if (x1 <= occMaxX) for (let cy = cy0; cy <= cy1; cy++) this.knnCell(x1, cy, px, py, gen);
       }
       let bound = Infinity;
       if (x0 > occMinX) bound = Math.min(bound, px - x0 * cs);

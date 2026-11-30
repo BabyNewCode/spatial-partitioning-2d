@@ -5,23 +5,22 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=22.18"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "bench": "node --expose-gc --import tsx bench/run.ts",
-    "bench:quick": "node --expose-gc --import tsx bench/run.ts --quick",
-    "bench:cellsize": "node --expose-gc --import tsx bench/cellSize.ts",
-    "charts": "tsx bench/charts.ts",
-    "snapshots": "tsx bench/snapshots.ts",
+    "bench": "node --disable-warning=ExperimentalWarning --expose-gc bench/run.ts",
+    "bench:quick": "node --disable-warning=ExperimentalWarning --expose-gc bench/run.ts --quick",
+    "bench:cellsize": "node --disable-warning=ExperimentalWarning --expose-gc bench/cellSize.ts",
+    "charts": "node --disable-warning=ExperimentalWarning bench/charts.ts",
+    "snapshots": "node --disable-warning=ExperimentalWarning bench/snapshots.ts",
     "viz": "vite",
     "viz:build": "vite build"
   },
   "devDependencies": {
     "@types/node": "^22.20.7",
-    "tsx": "^4.23.15",
     "typescript": "^5.9.3",
     "vite": "^7.3.8",
     "vitest": "^3.2.7"

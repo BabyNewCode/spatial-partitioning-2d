@@ -28,13 +28,14 @@ export interface GridOptions {
 }
 
 /**
- * Taille de cellule par défaut : le diamètre moyen des objets, sans
- * descendre sous l'espacement moyen entre objets sqrt(aire / n). Ce réglage
- * est discuté dans le rapport à partir du balayage de bench/cellSize.ts.
+ * Taille de cellule par défaut : deux fois le plus grand de (diamètre moyen,
+ * espacement moyen sqrt(aire / n)), soit environ 4 objets par cellule à
+ * densité moyenne. Le balayage de bench/cellSize.ts place l'optimum entre 3
+ * et 4 diamètres moyens pour nos scènes ; cette règle y tombe.
  */
 export function defaultCellSize(world: World): number {
   const spacing = Math.sqrt((world.width * world.height) / Math.max(1, world.count));
-  return Math.max(2 * world.meanRadius, spacing, 1e-6);
+  return Math.max(2 * Math.max(2 * world.meanRadius, spacing), 1e-6);
 }
 
 export class UniformGrid implements SpatialIndex {
@@ -56,7 +57,11 @@ export class UniformGrid implements SpatialIndex {
   private marker = new VisitMarker();
   private heap = new KnnHeap();
 
-  constructor(private readonly options: GridOptions = {}) {}
+  private readonly options: GridOptions;
+
+  constructor(options: GridOptions = {}) {
+    this.options = options;
+  }
 
   build(world: World): void {
     this.world = world;
@@ -209,8 +214,6 @@ export class UniformGrid implements SpatialIndex {
     const heap = this.heap;
     heap.reset(Math.max(0, Math.min(k, world.count)));
     if (heap.full) return heap.drainSorted(out);
-    const { x, y } = world;
-    const marks = this.marker.array;
     const gen = this.marker.begin();
     const cs = this.cellSize;
     const pcx = this.cellX(px);
@@ -218,35 +221,22 @@ export class UniformGrid implements SpatialIndex {
     const cols = this.cols;
     const rows = this.rows;
 
-    const visit = (cx: number, cy: number): void => {
-      const cell = this.cells[cy * cols + cx];
-      if (cell === undefined) return;
-      for (let m = 0; m < cell.length; m++) {
-        const i = cell[m];
-        if (marks[i] === gen) continue;
-        marks[i] = gen;
-        const dx = x[i] - px;
-        const dy = y[i] - py;
-        heap.offer(dx * dx + dy * dy, i);
-      }
-    };
-
     for (let ring = 0; ; ring++) {
       const x0 = pcx - ring;
       const x1 = pcx + ring;
       const y0 = pcy - ring;
       const y1 = pcy + ring;
       if (ring === 0) {
-        visit(pcx, pcy);
+        this.knnCell(pcy * cols + pcx, px, py, gen);
       } else {
         const cx0 = Math.max(0, x0);
         const cx1 = Math.min(cols - 1, x1);
-        if (y0 >= 0) for (let cx = cx0; cx <= cx1; cx++) visit(cx, y0);
-        if (y1 < rows) for (let cx = cx0; cx <= cx1; cx++) visit(cx, y1);
+        if (y0 >= 0) for (let cx = cx0; cx <= cx1; cx++) this.knnCell(y0 * cols + cx, px, py, gen);
+        if (y1 < rows) for (let cx = cx0; cx <= cx1; cx++) this.knnCell(y1 * cols + cx, px, py, gen);
         const cy0 = Math.max(0, y0 + 1);
         const cy1 = Math.min(rows - 1, y1 - 1);
-        if (x0 >= 0) for (let cy = cy0; cy <= cy1; cy++) visit(x0, cy);
-        if (x1 < cols) for (let cy = cy0; cy <= cy1; cy++) visit(x1, cy);
+        if (x0 >= 0) for (let cy = cy0; cy <= cy1; cy++) this.knnCell(cy * cols + x0, px, py, gen);
+        if (x1 < cols) for (let cy = cy0; cy <= cy1; cy++) this.knnCell(cy * cols + x1, px, py, gen);
       }
       // Distance du point à la partie non visitée de la grille.
       let bound = Infinity;
@@ -258,6 +248,22 @@ export class UniformGrid implements SpatialIndex {
       if (heap.full && bound > 0 && bound * bound > heap.worst()) break;
     }
     return heap.drainSorted(out);
+  }
+
+  /** Propose au tas les objets de la cellule idx non encore vus. */
+  private knnCell(idx: number, px: number, py: number, gen: number): void {
+    const cell = this.cells[idx];
+    if (cell === undefined) return;
+    const { x, y } = this.world;
+    const marks = this.marker.array;
+    for (let m = 0; m < cell.length; m++) {
+      const i = cell[m];
+      if (marks[i] === gen) continue;
+      marks[i] = gen;
+      const dx = x[i] - px;
+      const dy = y[i] - py;
+      this.heap.offer(dx * dx + dy * dy, i);
+    }
   }
 
   /**

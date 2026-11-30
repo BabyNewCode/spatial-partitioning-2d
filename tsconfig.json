@@ -13,7 +13,8 @@
     "allowImportingTsExtensions": true,
     "noEmit": true,
     "skipLibCheck": true,
-    "isolatedModules": true
+    "isolatedModules": true,
+    "erasableSyntaxOnly": true
   },
   "include": ["src", "tests", "bench", "viz", "vite.config.ts", "vitest.config.ts"]
 }

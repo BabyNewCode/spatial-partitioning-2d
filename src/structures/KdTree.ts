@@ -106,6 +106,8 @@ export class KdTree implements SpatialIndex {
   }
 
   update(): void {
+    // Scène figée : l'arbre reste valide, inutile de le reconstruire.
+    if (this.world.movedCount === 0) return;
     this.rebuild();
   }
 

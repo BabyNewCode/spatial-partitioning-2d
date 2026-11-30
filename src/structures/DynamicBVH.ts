@@ -18,11 +18,11 @@
  *  - mise à jour d'un objet : O(1) s'il reste dans sa boîte élargie,
  *    O(log n) sinon (retrait + réinsertion) ;
  *  - requête de zone : O(log n + m) en pratique, O(n) au pire ;
- *  - kNN (meilleur d'abord) : O(k log n) en pratique ;
+ *  - kNN (profondeur, plus proche d'abord) : O(k log n) en pratique ;
  *  - collisions (auto-jointure) : O(n log n + paires) en pratique ;
  *  - mémoire : O(n), 2n - 1 nœuds.
  */
-import { KnnHeap, MinQueue } from '../core/heaps.ts';
+import { KnnHeap } from '../core/heaps.ts';
 import type { DebugSink, SpatialIndex } from '../core/SpatialIndex.ts';
 import type { World } from '../core/World.ts';
 
@@ -63,7 +63,7 @@ export class DynamicBVH implements SpatialIndex {
   private leafOf = new Int32Array(0);
 
   private heap = new KnnHeap();
-  private queue = new MinQueue<number>();
+  private dists: number[] = [];
   private stack: number[] = [];
   /** Nombre de réinsertions lors de la dernière mise à jour (statistique). */
   lastReinserts = 0;
@@ -184,6 +184,19 @@ export class DynamicBVH implements SpatialIndex {
 
   // -------------------------------------------------- insertion / retrait
 
+  /**
+   * Surcoût de périmètre si la nouvelle boîte descend dans le nœud c : le
+   * périmètre de l'union pour une feuille (on créera un parent), la seule
+   * augmentation de périmètre pour un nœud interne.
+   */
+  private descentCost(c: number, lx0: number, ly0: number, lx1: number, ly1: number): number {
+    const p =
+      2 *
+      (Math.max(this.maxX[c], lx1) - Math.min(this.minX[c], lx0) +
+        Math.max(this.maxY[c], ly1) - Math.min(this.minY[c], ly0));
+    return this.child1[c] === NULL ? p : p - this.perimeter(c);
+  }
+
   private insertLeaf(leaf: number): void {
     if (this.root === NULL) {
       this.root = leaf;
@@ -210,15 +223,8 @@ export class DynamicBVH implements SpatialIndex {
       const cost = 2 * combined;
       // Coût minimal reporté sur les enfants si l'on descend.
       const inheritance = 2 * (combined - area);
-      const childCost = (c: number): number => {
-        const p =
-          2 *
-          (Math.max(maxX[c], lx1) - Math.min(minX[c], lx0) +
-            Math.max(maxY[c], ly1) - Math.min(minY[c], ly0));
-        return (this.isLeaf(c) ? p : p - this.perimeter(c)) + inheritance;
-      };
-      const cost1 = childCost(c1);
-      const cost2 = childCost(c2);
+      const cost1 = this.descentCost(c1, lx0, ly0, lx1, ly1) + inheritance;
+      const cost2 = this.descentCost(c2, lx0, ly0, lx1, ly1) + inheritance;
       if (cost < cost1 && cost < cost2) break;
       index = cost1 < cost2 ? c1 : c2;
     }
@@ -415,19 +421,28 @@ export class DynamicBVH implements SpatialIndex {
     return out;
   }
 
-  /** Meilleur d'abord, avec la distance point-boîte comme borne inférieure. */
+  /**
+   * Parcours en profondeur, enfant le plus proche d'abord, avec la distance
+   * point-boîte comme borne inférieure (le centre d'un objet est dans sa
+   * boîte). Plus économe qu'une file de priorité sur un arbre binaire dont
+   * chaque feuille ne porte qu'un objet.
+   */
   nearest(px: number, py: number, k: number, out: number[]): number[] {
     const heap = this.heap;
     heap.reset(Math.max(0, Math.min(k, this.world.count)));
     if (heap.full || this.root === NULL) return heap.drainSorted(out);
     const { x, y } = this.world;
     const { minX, minY, maxX, maxY, child1, child2, object } = this;
-    const queue = this.queue;
-    queue.clear();
-    queue.push(0, this.root);
-    while (queue.size > 0) {
-      if (heap.full && queue.peekKey() > heap.worst()) break;
-      const node = queue.pop();
+    const stack = this.stack;
+    const dists = this.dists;
+    stack.length = 0;
+    dists.length = 0;
+    stack.push(this.root);
+    dists.push(0);
+    while (stack.length > 0) {
+      const node = stack.pop() as number;
+      const dNode = dists.pop() as number;
+      if (dNode > heap.worst()) continue;
       if (child1[node] === NULL) {
         const i = object[node];
         const dx = x[i] - px;
@@ -435,12 +450,21 @@ export class DynamicBVH implements SpatialIndex {
         heap.offer(dx * dx + dy * dy, i);
         continue;
       }
-      for (let side = 0; side < 2; side++) {
-        const c = side === 0 ? child1[node] : child2[node];
-        const dx = px < minX[c] ? minX[c] - px : px > maxX[c] ? px - maxX[c] : 0;
-        const dy = py < minY[c] ? minY[c] - py : py > maxY[c] ? py - maxY[c] : 0;
-        const d2 = dx * dx + dy * dy;
-        if (d2 <= heap.worst()) queue.push(d2, c);
+      const a = child1[node];
+      const b = child2[node];
+      let ax = px < minX[a] ? minX[a] - px : px > maxX[a] ? px - maxX[a] : 0;
+      let ay = py < minY[a] ? minY[a] - py : py > maxY[a] ? py - maxY[a] : 0;
+      const da = ax * ax + ay * ay;
+      ax = px < minX[b] ? minX[b] - px : px > maxX[b] ? px - maxX[b] : 0;
+      ay = py < minY[b] ? minY[b] - py : py > maxY[b] ? py - maxY[b] : 0;
+      const db = ax * ax + ay * ay;
+      // Le plus proche est empilé en dernier pour être dépilé en premier.
+      if (da <= db) {
+        stack.push(b, a);
+        dists.push(db, da);
+      } else {
+        stack.push(a, b);
+        dists.push(da, db);
       }
     }
     return heap.drainSorted(out);

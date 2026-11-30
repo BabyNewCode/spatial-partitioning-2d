@@ -45,15 +45,29 @@ class QNode {
   children: QNode[] | null = null;
   /** Nombre d'objets dans tout le sous-arbre. */
   count = 0;
+  /**
+   * Boîte réelle des disques du sous-arbre, recalculée au début de chaque
+   * détection de collisions (plus serrée que la zone lâche).
+   */
+  bx0 = 0;
+  by0 = 0;
+  bx1 = 0;
+  by1 = 0;
 
-  constructor(
-    readonly cx: number,
-    readonly cy: number,
-    /** Demi-côté de la cellule stricte. */
-    readonly half: number,
-    readonly depth: number,
-    readonly parent: QNode | null,
-  ) {}
+  readonly cx: number;
+  readonly cy: number;
+  /** Demi-côté de la cellule stricte. */
+  readonly half: number;
+  readonly depth: number;
+  readonly parent: QNode | null;
+
+  constructor(cx: number, cy: number, half: number, depth: number, parent: QNode | null) {
+    this.cx = cx;
+    this.cy = cy;
+    this.half = half;
+    this.depth = depth;
+    this.parent = parent;
+  }
 }
 
 export class LooseQuadtree implements SpatialIndex {
@@ -313,14 +327,50 @@ export class LooseQuadtree implements SpatialIndex {
    *  3. deux objets d'un même sous-arbre enfant (récursion) ;
    *  4. deux objets de sous-arbres enfants différents (jointure croisée).
    * Chaque paire relève d'une seule famille : elle n'est testée qu'une fois.
-   * Les zones lâches servent à élaguer les familles 2 et 4.
+   *
+   * L'élagage des familles 2 et 4 se fait sur la boîte réelle de chaque
+   * sous-arbre, recalculée en une passe O(nœuds + n) : les zones lâches de
+   * deux nœuds voisins se chevauchent presque toujours et élagueraient mal.
    */
   collisions(out: number[]): number[] {
     out.length = 0;
     if (this.world.count === 0) return out;
     this.buffer.length = 0;
+    this.refitBounds(this.root);
     this.collideSubtree(this.root, out);
     return out;
+  }
+
+  /** Recalcule la boîte réelle de chaque sous-arbre non vide. */
+  private refitBounds(n: QNode): void {
+    const { x, y, r } = this.world;
+    let x0 = Infinity;
+    let y0 = Infinity;
+    let x1 = -Infinity;
+    let y1 = -Infinity;
+    const items = n.items;
+    for (let k = 0; k < items.length; k++) {
+      const i = items[k];
+      const ri = r[i];
+      if (x[i] - ri < x0) x0 = x[i] - ri;
+      if (y[i] - ri < y0) y0 = y[i] - ri;
+      if (x[i] + ri > x1) x1 = x[i] + ri;
+      if (y[i] + ri > y1) y1 = y[i] + ri;
+    }
+    if (n.children !== null) {
+      for (const c of n.children) {
+        if (c.count === 0) continue;
+        this.refitBounds(c);
+        if (c.bx0 < x0) x0 = c.bx0;
+        if (c.by0 < y0) y0 = c.by0;
+        if (c.bx1 > x1) x1 = c.bx1;
+        if (c.by1 > y1) y1 = c.by1;
+      }
+    }
+    n.bx0 = x0;
+    n.by0 = y0;
+    n.bx1 = x1;
+    n.by1 = y1;
   }
 
   private collideSubtree(node: QNode, out: number[]): void {
@@ -343,9 +393,7 @@ export class LooseQuadtree implements SpatialIndex {
   /** Toutes les paires (objet du sous-arbre de a, objet du sous-arbre de b). */
   private crossSubtrees(a: QNode, b: QNode, out: number[]): void {
     if (a.count === 0 || b.count === 0) return;
-    const la = a.half * this.loose;
-    const lb = b.half * this.loose;
-    if (Math.abs(a.cx - b.cx) > la + lb || Math.abs(a.cy - b.cy) > la + lb) return;
+    if (a.bx0 > b.bx1 || b.bx0 > a.bx1 || a.by0 > b.by1 || b.by0 > a.by1) return;
     // Objets de a contre tout le sous-arbre de b (y compris les objets de b).
     this.rangeVsSubtree(a.items, 0, a.items.length, b, out);
     if (a.children === null) return;
@@ -361,18 +409,17 @@ export class LooseQuadtree implements SpatialIndex {
 
   /**
    * Teste les objets src[s..e) contre tout le sous-arbre de n. Les candidats
-   * sont filtrés sur la zone lâche de chaque nœud visité ; la liste filtrée
+   * sont filtrés sur la boîte réelle de chaque nœud visité ; la liste filtrée
    * est empilée dans un tampon partagé pour éviter les allocations.
    */
   private rangeVsSubtree(src: number[], s: number, e: number, n: QNode, out: number[]): void {
     if (s >= e || n.count === 0) return;
     const { x, y, r } = this.world;
     const buf = this.buffer;
-    const lh = n.half * this.loose;
-    const minX = n.cx - lh;
-    const maxX = n.cx + lh;
-    const minY = n.cy - lh;
-    const maxY = n.cy + lh;
+    const minX = n.bx0;
+    const maxX = n.bx1;
+    const minY = n.by0;
+    const maxY = n.by1;
     const fs = buf.length;
     for (let k = s; k < e; k++) {
       const j = src[k];
@@ -409,7 +456,7 @@ export class LooseQuadtree implements SpatialIndex {
   memoryBytes(): number {
     let bytes = jsArrayBytes(this.nodeOf.length);
     const visit = (n: QNode): void => {
-      bytes += jsObjectBytes(8) + jsArrayBytes(n.items.length);
+      bytes += jsObjectBytes(12) + jsArrayBytes(n.items.length);
       if (n.children !== null) {
         bytes += jsArrayBytes(4);
         for (const c of n.children) visit(c);
