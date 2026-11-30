@@ -2,11 +2,9 @@
 
 | | |
 |---|---|
-| Auteur(s) | [À COMPLÉTER : nom et prénom de chaque membre du groupe] |
-| Formation | M2 Architecture et Développement Logiciel, [À COMPLÉTER : promotion et groupe] |
+| Auteur(s) | Sami AMOKRANE |
+| Formation | Dev Manager FullStack |
 | Module | Algorithmie comparative |
-| Enseignant | [À COMPLÉTER : nom de l'enseignant] |
-| Date de rendu | [À COMPLÉTER : date de rendu] |
 
 ## 1. Introduction
 

@@ -245,11 +245,14 @@ function fmt(v: number, digits = 2): string {
  * premier scénario) seraient faussées par l'interprétation du code froid.
  */
 function warmUp(): void {
-  for (const sc of SCENARIOS) {
+  // En mode rapide (démonstration), un seul passage sur un seul scénario.
+  const scenarios = QUICK ? SCENARIOS.slice(0, 1) : SCENARIOS;
+  const reps = QUICK ? 1 : 3;
+  for (const sc of scenarios) {
     const base = generateWorld({ count: 3000, distribution: sc.distribution, sizes: sc.sizes, seed: 1 });
     const queries = makeQueries(base, 1);
     for (const entry of SELECTED) {
-      for (let rep = 0; rep < 3; rep++) runOne(entry, base, queries, 'main', sc.distribution, sc.sizes, 1, true);
+      for (let rep = 0; rep < reps; rep++) runOne(entry, base, queries, 'main', sc.distribution, sc.sizes, 1, true);
     }
   }
 }
