@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Partitionnement spatial : visualisation</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --surface: #ffffff;
+        --page: #f9f9f9;
+        --ink: #191919;
+        --ink-2: #666666;
+        --border: rgba(11, 11, 11, 0.1);
+        --accent: #257de0;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font: 14px/1.4 system-ui, -apple-system, 'Segoe UI', sans-serif;
+        color: var(--ink);
+        background: var(--page);
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        height: 100vh;
+      }
+      aside {
+        background: var(--surface);
+        border-right: 1px solid var(--border);
+        padding: 16px;
+        overflow-y: auto;
+      }
+      h1 { font-size: 16px; margin: 0 0 4px; }
+      .hint { color: var(--ink-2); font-size: 12px; margin: 0 0 14px; }
+      fieldset { border: 0; padding: 0; margin: 0 0 14px; }
+      legend { font-weight: 600; margin-bottom: 6px; }
+      label { display: flex; align-items: center; gap: 6px; margin: 4px 0; }
+      select, input[type='range'] { width: 100%; }
+      .row { display: flex; gap: 8px; }
+      .row > * { flex: 1; }
+      button {
+        font: inherit;
+        padding: 6px 10px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--surface);
+        cursor: pointer;
+      }
+      button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+      table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+      td { padding: 2px 0; }
+      td:last-child { text-align: right; }
+      .key { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+      main { position: relative; }
+      canvas { width: 100%; height: 100%; display: block; background: var(--surface); }
+    </style>
+  </head>
+  <body>
+    <aside>
+      <h1>Partitionnement spatial 2D</h1>
+      <p class="hint">Survolez la scène pour lancer une requête. Les compteurs donnent le temps réel de chaque opération.</p>
+
+      <fieldset>
+        <legend>Structure</legend>
+        <select id="structure"></select>
+        <label><input type="checkbox" id="showStructure" checked /> Afficher la structure</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Scène</legend>
+        <label>Objets : <strong id="countLabel"></strong></label>
+        <input type="range" id="count" min="100" max="20000" step="100" value="2000" />
+        <div class="row">
+          <select id="distribution">
+            <option value="uniform">Uniforme</option>
+            <option value="clustered">En amas</option>
+          </select>
+          <select id="sizes">
+            <option value="homogeneous">Tailles homogènes</option>
+            <option value="variable">Tailles variables</option>
+          </select>
+        </div>
+        <label>Objets mobiles : <strong id="movingLabel"></strong></label>
+        <input type="range" id="moving" min="0" max="100" step="10" value="100" />
+        <div class="row">
+          <button id="play" class="primary">Pause</button>
+          <button id="regen">Nouvelle scène</button>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Requête sous la souris</legend>
+        <select id="query">
+          <option value="rect">Rectangle</option>
+          <option value="circle">Cercle</option>
+          <option value="knn">k plus proches voisins</option>
+          <option value="none">Aucune</option>
+        </select>
+        <label>Taille / k : <strong id="qsizeLabel"></strong></label>
+        <input type="range" id="qsize" min="1" max="60" value="15" />
+        <label><input type="checkbox" id="showCollisions" checked /> Surligner les collisions</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Mesures (image courante)</legend>
+        <table>
+          <tbody>
+            <tr><td>Mise à jour</td><td id="tUpdate">-</td></tr>
+            <tr><td>Collisions</td><td id="tColl">-</td></tr>
+            <tr><td>Paires en contact</td><td id="nPairs">-</td></tr>
+            <tr><td>Requête</td><td id="tQuery">-</td></tr>
+            <tr><td>Résultats de la requête</td><td id="nQuery">-</td></tr>
+            <tr><td>Mémoire estimée</td><td id="mem">-</td></tr>
+          </tbody>
+        </table>
+      </fieldset>
+
+      <fieldset>
+        <legend>Légende</legend>
+        <div><span class="key" style="background: #9c9c9c"></span>Objet</div>
+        <div><span class="key" style="background: #dc3c3d"></span>Objet en collision</div>
+        <div><span class="key" style="background: #f47230"></span>Résultat de la requête</div>
+        <div><span class="key" style="background: #257de0"></span>Structure (cellules, nœuds, plans)</div>
+      </fieldset>
+    </aside>
+    <main><canvas id="canvas"></canvas></main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
