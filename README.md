@@ -1,5 +1,7 @@
 # Partitionnement spatial pour le jeu vidéo
 
+[![CI](https://github.com/BabyNewCode/spatial-partitioning-2d/actions/workflows/ci.yml/badge.svg)](https://github.com/BabyNewCode/spatial-partitioning-2d/actions/workflows/ci.yml)
+
 Implémentation et comparaison de sept structures de partitionnement spatial dans un monde 2D : force brute, grille uniforme, spatial hashing, quadtree lâche, kd-tree, BVH dynamique et Sweep and Prune. Chaque structure sait trouver les objets d'une zone (rectangle ou cercle), les k plus proches voisins d'un point, toutes les paires en collision, et se mettre à jour quand les objets bougent.
 
 ![Les six structures sur une même scène](docs/figures/structures.svg)
