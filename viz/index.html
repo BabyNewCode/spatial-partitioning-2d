@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Partitionnement spatial : visualisation</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='7' height='7' rx='1.5' fill='%23257de0'/%3E%3Crect x='9' width='7' height='7' rx='1.5' fill='%23e4572e'/%3E%3Crect y='9' width='7' height='7' rx='1.5' fill='%2300a896'/%3E%3Crect x='9' y='9' width='7' height='7' rx='1.5' fill='%239c9c9c'/%3E%3C/svg%3E" />
     <style>
       :root {
         color-scheme: light;
@@ -21,7 +22,7 @@
         color: var(--ink);
         background: var(--page);
         display: grid;
-        grid-template-columns: 300px 1fr;
+        grid-template-columns: 330px 1fr;
         height: 100vh;
       }
       aside {
@@ -102,13 +103,13 @@
       </fieldset>
 
       <fieldset>
-        <legend>Mesures (image courante)</legend>
+        <legend>Mesures (moyenne glissante)</legend>
         <table>
           <tbody>
             <tr><td>Mise à jour</td><td id="tUpdate">-</td></tr>
             <tr><td>Collisions</td><td id="tColl">-</td></tr>
             <tr><td>Paires en contact</td><td id="nPairs">-</td></tr>
-            <tr><td>Requête</td><td id="tQuery">-</td></tr>
+            <tr><td>Requête (moyenne sur 50)</td><td id="tQuery">-</td></tr>
             <tr><td>Résultats de la requête</td><td id="nQuery">-</td></tr>
             <tr><td>Mémoire estimée</td><td id="mem">-</td></tr>
           </tbody>

@@ -1,0 +1,23 @@
+# Intégration continue : à chaque push, vérifie les types, lance les tests,
+# construit la visualisation et exécute un mini-banc de mesure (qui échoue si
+# deux structures ne trouvent pas le même nombre de collisions).
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run viz:build
+      - run: npm run bench:quick -- --sizes=2000 --only=brute,grid,quadtree,kdtree --out=ci-bench.json

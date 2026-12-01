@@ -99,13 +99,30 @@ function rebuildWorld(): void {
 
 function rebuildIndex(): void {
   const entry = STRUCTURES.find((s) => s.id === ui.structure.value) ?? STRUCTURES[0];
+  // Nouvelle structure : les moyennes repartent de zéro.
+  avg.update = avg.coll = avg.query = NaN;
   index = entry.create();
   index.build(world);
   ui.mem.textContent = `${(index.memoryBytes() / 1024).toFixed(0)} Kio`;
 }
 
 function fmtMs(ms: number): string {
-  return ms < 1 ? `${(ms * 1000).toFixed(0)} µs` : `${ms.toFixed(2)} ms`;
+  if (ms >= 1) return `${ms.toFixed(2)} ms`;
+  const us = ms * 1000;
+  return us < 10 ? `${us.toFixed(1)} µs` : `${us.toFixed(0)} µs`;
+}
+
+/**
+ * Les navigateurs arrondissent performance.now() (souvent à 0,1 ms) pour des
+ * raisons de sécurité. Les temps affichés sont donc lissés par une moyenne
+ * glissante exponentielle, et une requête est chronométrée sur une série de
+ * répétitions plutôt qu'isolément.
+ */
+const QUERY_REPEATS = 50;
+const SMOOTHING = 0.1;
+const avg = { update: NaN, coll: NaN, query: NaN };
+function smooth(prev: number, value: number): number {
+  return Number.isFinite(prev) ? prev + SMOOTHING * (value - prev) : value;
 }
 
 /** Dessine la structure : opacité décroissante avec la profondeur. */
@@ -132,6 +149,8 @@ function drawStructure(): void {
 function drawDiscs(filter: (i: number) => boolean, color: string): void {
   const { x, y, r } = world;
   ctx.fillStyle = color;
+  // Légère transparence : la structure reste lisible sous les grands objets.
+  ctx.globalAlpha = 0.8;
   ctx.beginPath();
   for (let i = 0; i < world.count; i++) {
     if (!filter(i)) continue;
@@ -140,6 +159,7 @@ function drawDiscs(filter: (i: number) => boolean, color: string): void {
     ctx.arc(sx(x[i]), sy(y[i]), rr, 0, Math.PI * 2);
   }
   ctx.fill();
+  ctx.globalAlpha = 1;
 }
 
 function runQuery(): number {
@@ -147,18 +167,20 @@ function runQuery(): number {
   if (!mouse.inside || ui.query.value === 'none') return NaN;
   const size = Number(ui.qsize.value);
   const t0 = performance.now();
-  switch (ui.query.value) {
-    case 'rect':
-      index.queryRect(mouse.x - size, mouse.y - size, mouse.x + size, mouse.y + size, results);
-      break;
-    case 'circle':
-      index.queryCircle(mouse.x, mouse.y, size, results);
-      break;
-    case 'knn':
-      index.nearest(mouse.x, mouse.y, size, results);
-      break;
+  for (let rep = 0; rep < QUERY_REPEATS; rep++) {
+    switch (ui.query.value) {
+      case 'rect':
+        index.queryRect(mouse.x - size, mouse.y - size, mouse.x + size, mouse.y + size, results);
+        break;
+      case 'circle':
+        index.queryCircle(mouse.x, mouse.y, size, results);
+        break;
+      case 'knn':
+        index.nearest(mouse.x, mouse.y, size, results);
+        break;
+    }
   }
-  return performance.now() - t0;
+  return (performance.now() - t0) / QUERY_REPEATS;
 }
 
 function drawQueryShape(): void {
@@ -212,10 +234,13 @@ function frame(): void {
   drawDiscs((i) => inResult[i] === 1, COLOR_RESULT);
   drawQueryShape();
 
-  ui.tUpdate.textContent = playing ? fmtMs(tUpdate) : 'en pause';
-  ui.tColl.textContent = fmtMs(tColl);
+  if (playing) avg.update = smooth(avg.update, tUpdate);
+  avg.coll = smooth(avg.coll, tColl);
+  avg.query = Number.isFinite(tQuery) ? smooth(avg.query, tQuery) : NaN;
+  ui.tUpdate.textContent = playing ? fmtMs(avg.update) : 'en pause';
+  ui.tColl.textContent = fmtMs(avg.coll);
   ui.nPairs.textContent = String(pairs.length / 2);
-  ui.tQuery.textContent = Number.isFinite(tQuery) ? fmtMs(tQuery) : '-';
+  ui.tQuery.textContent = Number.isFinite(avg.query) ? fmtMs(avg.query) : '-';
   ui.nQuery.textContent = Number.isFinite(tQuery) ? String(results.length) : '-';
   requestAnimationFrame(frame);
 }

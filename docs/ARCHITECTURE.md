@@ -165,6 +165,8 @@ S'y ajoutent des cas limites (monde vide, objet unique, k supérieur à n, quara
 
 Le banc de mesure ajoute un contrôle croisé : pour chaque scène, toutes les structures doivent trouver le même nombre de paires, sinon le programme le signale et sort en erreur.
 
+Une intégration continue ([.github/workflows/ci.yml](../.github/workflows/ci.yml)) rejoue à chaque push la vérification des types, les tests, la construction de la visualisation et un mini-banc de mesure soumis à ce contrôle croisé.
+
 ## 7. Banc de mesure
 
 Le protocole complet est décrit dans le rapport. En résumé, chaque temps est la médiane de plusieurs répétitions après une exécution d'échauffement ; les requêtes sont chronométrées par lots de 256 ; la phase dynamique rejoue la même trajectoire pour toutes les structures.

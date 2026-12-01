@@ -13,6 +13,17 @@ Implémentation et comparaison de sept structures de partitionnement spatial dan
 | [results/summary.md](results/summary.md) | Tableaux chiffrés générés à partir des mesures |
 | [results/](results/) | Mesures brutes (JSON, CSV) |
 
+## Vérifier le projet en 2 minutes
+
+```bash
+npm install
+npm test                                                       # 97 tests verts
+npm run viz                                                    # puis http://localhost:5173
+npm run bench:quick -- --sizes=10000 --only=brute,grid,kdtree  # ~20 s
+```
+
+La dernière commande compare la force brute, la grille et le kd-tree sur des scènes de 10 000 objets. Sur la ligne `coll`, la force brute met environ 170 ms à trouver toutes les collisions, la grille moins d'une demi-milliseconde, et toutes deux trouvent le même nombre de paires. Dans la visualisation, mettre la simulation en pause puis changer de structure montre que les sept structures trouvent exactement les mêmes paires.
+
 ## Installation
 
 Prérequis : **Node.js 22.18 ou plus récent** (les benchmarks utilisent le retrait natif des types TypeScript) et npm.
@@ -29,7 +40,7 @@ npm install
 | `npm run typecheck` | Vérifie les types (TypeScript strict) |
 | `npm run viz` | Lance la visualisation interactive sur http://localhost:5173 |
 | `npm run bench` | Campagne de mesures complète (environ 15 min), écrit `results/benchmark.json` et `.csv` |
-| `npm run bench:quick` | Version réduite (N ≤ 5 000, environ 30 s), écrit `results/benchmark-quick.json` |
+| `npm run bench:quick` | Version réduite (N ≤ 5 000, environ 1 min), écrit `results/benchmark-quick.json` |
 | `npm run bench:cellsize` | Balayage de la taille de cellule de la grille et du hash, écrit `results/cellsize.json` |
 | `npm run charts` | Régénère les figures de `docs/figures/` et `results/summary.md` |
 | `npm run snapshots` | Régénère la capture `docs/figures/structures.svg` |
@@ -38,7 +49,7 @@ Le banc accepte des options : `--sizes=500,5000` pour choisir les tailles, `--on
 
 ### Visualisation
 
-`npm run viz` ouvre une page où l'on choisit la structure, le nombre d'objets (jusqu'à 20 000), la répartition, le profil de tailles et la part d'objets mobiles. La structure est dessinée en bleu (cellules occupées, nœuds, plans de coupe, boîtes), les objets en collision en rouge, et une requête (rectangle, cercle ou k plus proches voisins) suit la souris. Le panneau affiche le temps réel de la mise à jour, de la détection des collisions et de la requête.
+`npm run viz` ouvre une page où l'on choisit la structure, le nombre d'objets (jusqu'à 20 000), la répartition, le profil de tailles et la part d'objets mobiles. La structure est dessinée en bleu (cellules occupées, nœuds, plans de coupe, boîtes), les objets en collision en rouge, et une requête (rectangle, cercle ou k plus proches voisins) suit la souris. Le panneau affiche le temps de la mise à jour, de la détection des collisions et de la requête, lissés par une moyenne glissante (le chronomètre des navigateurs est arrondi à 0,1 ms ; une requête est donc mesurée sur 50 répétitions). En pause, changer de structure permet de vérifier que toutes trouvent le même nombre de paires.
 
 ### Utiliser une structure dans du code
 

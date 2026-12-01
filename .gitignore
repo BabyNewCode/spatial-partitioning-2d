@@ -3,3 +3,5 @@ dist-viz/
 coverage/
 *.log
 .DS_Store
+ci-bench.*
+results/benchmark-quick.*
